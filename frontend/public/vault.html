@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en"><head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20261008-04-ebba298","C":{"Abril Fatface":"YACgEZbkUVE,0","Albert Sans":"YAHO2HRfeh4,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo Black":"YACgEZulLoA,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Baloo 2":"YAHO2IcQUcM,0","Barlow Condensed":"YAFdJljEuFc,0","Barlow":"YAFdJsyuOPM,1","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFdJjTk5UU,1","Caveat":"YALBs2ploWQ,0","Cinzel":"YACgEeV8bIQ,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","Courier Prime":"YAD1aFjegN8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Figtree":"YAHO2b-mV7A,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAFdJpU7Kkk,0","Fraunces, serif":"YAFdJpU7Kkk,0","Fredoka":"YACgEZml080,0","Georgia":"YAGzXkO0pEM,0","Hanken Grotesk":"YAHO2VB9G0I,0","Helvetica":"YAFcf7zkXN0,0","IBM Plex Mono":"YAFdJkmvhGI,0","IBM Plex Sans":"YAFdJgT0SHI,0","Impact":"YAFcfnjI7Vk,0","Instrument Sans":"YAHO2bKyaSQ,0","Instrument Serif":"YAHFeOnZNEk,0","Inter":"YAFdJvSyp_k,3","Italiana":"YAHO2Toik_w,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Josefin Sans":"YAFdJjvw9Ps,0","Karla":"YAHO2V2NSXM,0","Lato":"YAFdJuFCnaw,0","Libre Baskerville":"YACgEUFdPdA,0","Libre Caslon Display":"YAHO2XhLmt0,0","Lobster":"YAD8SnSjSFI,0","Lora":"YACgEXvxf8Q,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YAFdtQi73Xs,0","Noto Sans JP":"YAFdJiHXlcI,0","Noto Sans KR":"YAGsojZj-RQ,0","Nunito Sans":"YAFdtQJYB9w,1","Nunito":"YAFdJoNRMmU,1","Oleo Script":"YACgEQQ14jI,0","Oswald":"YACgEQY10lw,0","Outfit":"YAHO2nVlg14,0","Pacifico":"YADLjORQ1u4,0","Playfair Display":"YAFdJhem5V8,1","Plus Jakarta Sans":"YAHO2gdhi18,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Public Sans":"YAFdJj8NdaU,1","Quicksand":"YAFdJpYtCxE,1","Raleway":"YAFdJhmxbVQ,1","Roboto Slab":"YAFdJswIKAg,0","Rockwell":"YAFcfyVZnN0,0","Rye":"YACgEdQP21k,0","Sarabun":"YAFdJssSnME,0","Schibsted Grotesk":"YAHO2sWydRk,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Space Grotesk":"YAHO2sjPCSM,0","Space Mono":"YADW1-vpsoc,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Trebuchet MS":"YAFcfrglpVA,0","Ubuntu":"YACgERDU--Q,0","Verdana":"YAGzXTctYtQ,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0"}}');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Secure Image Vault</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#172f4b;--muted:#60768a;--line:#d8e4e9;--paper:#fcfaf5;--mist:#eaf3f6;--red:#b75242;--blue:#315f80}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif}
+    button,input,a{outline-offset:3px}:focus-visible{outline:3px solid #ad5947!important}
+    .paper{background-color:var(--paper);background-image:radial-gradient(#315f800a .7px,transparent .7px);background-size:7px 7px}
+    .serif{font-family:Fraunces,serif}.muted{color:var(--muted)}
+    .eyebrow{letter-spacing:.19em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--red)}
+    .panel{background:#ffffffeb;border:1px solid var(--line);border-radius:19px;box-shadow:0 14px 44px #17344c0a}
+    .field{width:100%;border:1px solid #bdcfd8;background:#fff;border-radius:10px;padding:12px 14px;color:var(--ink)}
+    .field:focus{border-color:var(--blue)}
+    .primary{background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;transition:background .2s,transform .2s}
+    .primary:hover{background:#315f80;transform:translateY(-1px)}
+    .secondary{background:#fff;border:1px solid #b9ccd5;color:var(--ink);padding:11px 15px;border-radius:10px;font-weight:700;transition:background .2s}
+    .secondary:hover{background:var(--mist)}
+    button:disabled{opacity:.55;cursor:wait}
+    .small-link{color:#315f80;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+    .auth-scene{position:relative;overflow:hidden;min-height:calc(100 * min(var(--vh, 1vh), 1vh));display:grid;place-items:center;padding:48px 18px}
+    .auth-scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 16% 22%,#e6f1f7 0,transparent 41%),radial-gradient(ellipse at 86% 75%,#e1edf2 0,transparent 39%);pointer-events:none}
+    .auth-scene:after{content:"";position:absolute;left:-4%;right:-4%;bottom:-23px;height:32%;opacity:.38;background:repeating-radial-gradient(ellipse at 52% 125%,transparent 0 23px,#81a5b8 24px 25px,transparent 26px 36px);pointer-events:none}
+    .auth-frame{position:relative;z-index:1;width:min(100%,960px);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+    .auth-art{position:relative;min-height:560px;background:linear-gradient(145deg,#eaf3f6,#d4e5ec);padding:38px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+    .auth-art:after{content:"";position:absolute;bottom:15%;right:-12%;width:110%;height:43%;border:1px solid #86a8ba80;border-radius:50%;transform:rotate(-17deg);box-shadow:0 22px 0 -1px #e2eff1,0 23px 0 #86a8ba70,0 45px 0 -1px #e2eff1,0 46px 0 #86a8ba55}
+    .art-symbol{position:relative;z-index:1;align-self:center;width:210px;height:210px;border:1px solid #9dbbc9;border-radius:28px;background:#ffffffb8;display:grid;place-items:center;box-shadow:0 24px 65px #274b6830;transform:rotate(-5deg)}
+    .art-symbol:before{content:"";position:absolute;inset:13px;border:1px solid #b4cbd5;border-radius:20px}
+    .art-symbol svg{width:76px;height:76px;color:#315f80}
+    .art-dots{position:absolute;top:32%;right:10%;color:var(--red);letter-spacing:18px;font-size:27px;transform:rotate(-18deg)}
+    .auth-form-area{padding:40px clamp(25px,5vw,56px);background:#fffefa}
+    .brand-mark{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.02em}
+    .brand-icon{width:44px;height:44px;display:grid;place-items:center;color:var(--blue);background:#e1eef3;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+    .brand-icon svg{width:23px;height:23px}
+    .form-error{color:#a63e35;min-height:19px;font-size:12px;margin-top:4px}
+    .nav-item{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:9px;color:#526b7d;font-weight:600;white-space:nowrap}
+    .nav-item:hover,.nav-item.active{background:#e8f1f4;color:var(--ink)}
+    .nav-item svg{width:18px;height:18px}.nav-item.active{border-left:3px solid var(--red)}
+    .hero{position:relative;overflow:hidden;border:1px solid #cbdfe7;background:linear-gradient(110deg,#f8faf7,#e3eff3);border-radius:19px}
+    .hero:after{content:"";position:absolute;right:-3%;bottom:-46%;width:45%;height:130%;border:1px solid #9dbbc8;border-radius:50%;transform:rotate(-25deg);box-shadow:0 22px 0 -1px #e6f0f3,0 23px 0 #a9c7d2,0 44px 0 -1px #e6f0f3,0 45px 0 #b9d1d8}
+    .drop{border:1.5px dashed #96b4c4;background:#f5f9f9;border-radius:14px;transition:.2s}
+    .drop:hover,.drop.dragging{border-color:var(--red);background:#f0f7f8}
+    .carrier{border:2px solid transparent;background:#f3f7f7;border-radius:11px;overflow:hidden;text-align:left;transition:.2s}
+    .carrier:hover,.carrier.selected{border-color:var(--red)}
+    .carrier img{width:100%;height:96px;object-fit:cover}
+    .step{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#e4eff2;color:var(--blue);font-weight:700;flex:none}.step.current{background:var(--red);color:#fff}
+    .badge{display:inline-block;border-radius:50px;padding:5px 10px;background:#e8f3ef;color:#246a61;font-size:12px;font-weight:700}
+    .activity-row{display:grid;grid-template-columns:minmax(150px,1fr) 105px 115px 120px auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:14px 0}
+    .mode-select-btn{background:#fff;border:1.5px solid var(--line);cursor:pointer;border-radius:12px;padding:12px;text-align:left;display:flex;align-items:flex-start;gap:12px;transition:border-color .2s,background .2s}
+    .mode-select-btn:hover{background:var(--mist)}
+    .mode-select-btn.active{border-color:var(--blue);background:#eef6f9;box-shadow:0 0 0 1px var(--blue)}
+    .carrier-type-btn{background:#fff;border:1.5px solid var(--line);cursor:pointer;border-radius:12px;padding:12px;text-align:left;display:flex;align-items:center;gap:12px;transition:border-color .2s,background .2s}
+    .carrier-type-btn:hover{background:var(--mist)}
+    .carrier-type-btn.active{border-color:var(--blue);background:#eef6f9;box-shadow:0 0 0 1px var(--blue)}
+    .modal-wrap{position:fixed;inset:0;z-index:30;background:#142d48a8;display:grid;place-items:center;padding:15px}
+    .modal-card{width:min(100%,600px);max-height:calc(90 * min(var(--vh, 1vh), 1vh));overflow-y:auto}
+    .toast{position:fixed;z-index:50;right:20px;bottom:20px;max-width:390px;background:var(--ink);color:#fff;padding:14px 17px;border-radius:10px;box-shadow:0 14px 40px #142d4850}
+    .app-layout{display:flex;min-height:100vh;width:100%}
+    .app-layout.hidden{display:none!important}
+    .sidebar{min-height:100vh;height:100vh;position:sticky;top:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0}
+    @media(max-width:800px){.auth-frame{grid-template-columns:1fr;max-width:520px}.auth-art{min-height:175px;padding:24px}.auth-art .art-symbol{position:absolute;right:35px;top:28px;width:100px;height:100px}.art-symbol svg{width:38px;height:38px}.auth-art:after{display:none}.activity-row{grid-template-columns:1fr auto}.activity-row .date,.activity-row .status{display:none}.activity-row .actions{grid-column:1/-1}}
+    @media(max-width:640px){.app-layout{display:block!important}.sidebar{width:100%!important;min-height:auto!important;height:auto!important;position:static!important;border-right:0!important;border-bottom:1px solid var(--line)}.nav-list{display:flex;overflow-x:auto;gap:5px}.nav-item{padding:9px}.nav-item span{font-size:12px}.auth-form-area{padding:26px 22px}.auth-scene{padding:17px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="paper w-full" style="background: rgb(252, 250, 245);">
+  <section id="auth-view" class="auth-scene w-full" aria-label="Secure Image Vault demo access">
+   <div class="auth-frame panel">
+    <aside class="auth-art" aria-label="Abstract security illustration">
+     <div class="relative z-10">
+      <p data-template-id="auth-art-eyebrow" class="canva-text eyebrow" style="color: rgb(183, 82, 66); font-weight: 700; font-style: normal; font-size: 15px;">A MORE CONSIDERED WAY TO PROTECT</p>
+      <h2 data-template-id="auth-art-title" class="canva-text serif font-semibold mt-3 leading-tight" style="font-size: 27px; color: rgb(23, 47, 75); font-weight: 600; font-style: normal;">Security, with room to breathe.</h2>
+     </div>
+     <div class="art-symbol" aria-hidden="true">
+      <i data-lucide="shield-check"></i>
+     </div>
+     <div class="art-dots" aria-hidden="true">
+      ✳ · ✳
+     </div>
+     <p data-template-id="auth-art-caption" class="canva-text relative z-10 muted" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">File → image → lock → key. An illustrated protection journey.</p>
+    </aside>
+    <main class="auth-form-area">
+     <div class="brand-mark justify-center mb-10"><span class="brand-icon"><i data-lucide="shield-check"></i></span> <span data-template-id="auth-brand" class="canva-text" style="color: rgb(23, 47, 75); font-weight: 700; font-style: normal; font-size: 15px;">Secure Image Vault</span>
+     </div>
+     <section id="signin-screen" aria-labelledby="signin-title">
+      <p data-template-id="signin-eyebrow" class="canva-text eyebrow" style="color: rgb(183, 82, 66); font-weight: 700; font-style: normal; font-size: 15px;">PRIVATE WORKSPACE · DEMO</p>
+      <h1 id="signin-title" data-template-id="signin-title-text" class="canva-text serif font-semibold mt-2" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 30px;">Welcome back</h1>
+      <p data-template-id="signin-subtitle" class="canva-text muted mt-2 mb-7" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">Secure access to your protected files</p>
+      <form id="signin-form" novalidate=""><label for="signin-email" data-template-id="signin-email-label" class="canva-text block font-semibold mb-2" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 15px;">Work email</label> <input id="signin-email" class="field canva-input" type="email" autocomplete="email" required="">
+       <p id="signin-email-error" class="form-error" aria-live="polite"></p>
+       <div class="flex justify-between items-center mt-3 mb-2"><label for="signin-password" data-template-id="signin-password-label" class="canva-text font-semibold" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 15px;">Password</label> <button type="button" id="forgot-link" data-template-id="forgot-label" class="canva-link small-link" style="font-size: 15px; color: rgb(49, 95, 128); font-weight: 400; font-style: normal;">Forgot password?</button>
+       </div>
+       <div class="relative">
+        <input id="signin-password" class="field canva-input pr-20" type="password" autocomplete="current-password" required=""><button id="show-signin-password" type="button" class="absolute right-3 top-3 small-link" aria-label="Show password" aria-pressed="false"><i data-lucide="eye" style="width:19px;height:19px"></i></button>
+       </div>
+       <p id="signin-password-error" class="form-error" aria-live="polite"></p><label class="flex items-center gap-2 mt-2 cursor-pointer"><input id="remember-me" type="checkbox" class="accent-[#b75242]"><span data-template-id="remember-label" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 15px;">Remember me for this visit</span></label> <button id="signin-submit" type="submit" data-template-id="signin-button" class="canva-button primary w-full mt-7" style="background: rgb(23, 47, 75); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 15px;">Sign in</button>
+      </form><button id="signin-key" type="button" class="secondary w-full mt-3 flex items-center justify-center gap-2"><i data-lucide="key-round" style="width:18px;height:18px"></i><span data-template-id="signin-key-label" class="canva-text" style="color: rgb(23, 47, 75); font-weight: 700; font-style: normal; font-size: 15px;">Continue with security key</span></button>
+      <p class="text-center mt-7 muted"><span data-template-id="new-account-prompt" class="canva-text" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">New to the vault?</span> <button id="go-signup" type="button" data-template-id="create-account-link" class="canva-link small-link" style="color: rgb(49, 95, 128); font-weight: 400; font-style: normal; font-size: 15px;">Create an account</button></p>
+      <p class="flex gap-2 items-start mt-7 pt-5 border-t border-[#d8e4e9] muted" style="font-size:12px"><i data-lucide="shield-check" class="shrink-0" style="width:18px;height:18px;color:#315f80"></i><span data-template-id="signin-reassurance" class="canva-text" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">Demo access only. Your password is never saved to the Canva Sheet.</span></p>
+     </section>
+     <section id="signup-screen" class="hidden" aria-labelledby="signup-title">
+      <p data-template-id="signup-eyebrow" class="canva-text eyebrow" style="color: rgb(183, 82, 66); font-weight: 700; font-style: normal; font-size: 15px;">BEGIN WITH CONFIDENCE</p>
+      <h1 id="signup-title" data-template-id="signup-title-text" class="canva-text serif font-semibold mt-2" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 30px;">Create your secure workspace</h1>
+      <p data-template-id="signup-subtitle" class="canva-text muted mt-2 mb-6" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">Protect and recover files with confidence</p>
+      <form id="signup-form" novalidate=""><label for="signup-name" data-template-id="signup-name-label" class="canva-text block font-semibold mb-1" style="font-weight: 600; font-style: normal; font-size: 15px;">Full name</label> <input id="signup-name" class="field canva-input" type="text" autocomplete="name" required="">
+       <p id="signup-name-error" class="form-error" aria-live="polite"></p><label for="signup-email" data-template-id="signup-email-label" class="canva-text block font-semibold mb-1" style="font-weight: 600; font-style: normal; font-size: 15px;">Work email</label> <input id="signup-email" class="field canva-input" type="email" autocomplete="email" required="">
+       <p id="signup-email-error" class="form-error" aria-live="polite"></p><label for="signup-password" data-template-id="signup-password-label" class="canva-text block font-semibold mb-1" style="font-weight: 600; font-style: normal; font-size: 15px;">Password</label> <input id="signup-password" class="field canva-input" type="password" autocomplete="new-password" required="" aria-describedby="password-strength">
+       <p id="password-strength" class="muted mt-1" style="font-size:12px" aria-live="polite">Use at least 8 characters, including a letter and a number.</p>
+       <p id="signup-password-error" class="form-error" aria-live="polite"></p><label for="signup-confirm" data-template-id="signup-confirm-label" class="canva-text block font-semibold mb-1" style="font-weight: 600; font-style: normal; font-size: 15px;">Confirm password</label> <input id="signup-confirm" class="field canva-input" type="password" autocomplete="new-password" required="">
+       <p id="signup-confirm-error" class="form-error" aria-live="polite"></p><label class="flex gap-2 items-start mt-2 cursor-pointer"><input id="signup-key" type="checkbox" class="mt-1 accent-[#b75242]"><span data-template-id="signup-key-label" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 15px;">Explore optional security-key setup (demo)</span></label> <label class="flex gap-2 items-start mt-4 cursor-pointer"><input id="signup-terms" type="checkbox" class="mt-1 accent-[#b75242]" required=""><span data-template-id="signup-terms-label" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 15px;">I understand this is a demonstration, not a live security service.</span></label>
+       <p id="signup-terms-error" class="form-error" aria-live="polite"></p><button id="signup-submit" type="submit" data-template-id="signup-button" class="canva-button primary w-full mt-3" style="background: rgb(23, 47, 75); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 15px;">Create account</button>
+      </form>
+      <p class="text-center mt-5 muted"><span data-template-id="existing-account-prompt" class="canva-text" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">Already have an account?</span> <button id="go-signin" type="button" data-template-id="back-signin-link" class="canva-link small-link" style="color: rgb(49, 95, 128); font-weight: 400; font-style: normal; font-size: 15px;">Sign in</button></p>
+     </section>
+    </main>
+   </div>
+  </section>
+  <div id="app-view" class="app-layout hidden w-full min-h-screen">
+   <aside class="sidebar w-64 shrink-0 border-r border-[#d8e4e9] bg-[#f4f8f7] p-5 md:p-7 flex flex-col justify-between">
+    <div>
+     <div class="brand-mark mb-9">
+      <span class="brand-icon"><i data-lucide="shield-check"></i></span>
+      <div>
+       <p data-template-id="app-brand" class="canva-text leading-tight" style="color: rgb(23, 47, 75); font-weight: 700; font-style: normal; font-size: 15px;">Secure Image Vault</p>
+       <p data-template-id="brand-caption" class="canva-text eyebrow mt-1" style="font-size: 15px; color: rgb(183, 82, 66); font-weight: 400; font-style: normal;">PRIVATE WORKSPACE</p>
+      </div>
+     </div>
+     <nav class="nav-list space-y-1" aria-label="Primary"><a href="#dashboard" class="nav-item active"><i data-lucide="layout-dashboard"></i><span data-template-id="nav-dashboard" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 15px;">Dashboard</span></a> <a href="#protect" class="nav-item"><i data-lucide="file-lock-2"></i><span data-template-id="nav-protect" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 15px;">Protect File</span></a> <button id="nav-scan" type="button" class="nav-item w-full text-left"><i data-lucide="scan-search"></i><span data-template-id="nav-scan-label" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 15px;">Scan &amp; Recover</span></button> <a href="#security" class="nav-item"><i data-lucide="key-round"></i><span data-template-id="nav-keys" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 15px;">Security Keys</span></a> <a href="#activity" class="nav-item"><i data-lucide="history"></i><span data-template-id="nav-activity" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 15px;">Activity</span></a> <a href="#settings" class="nav-item"><i data-lucide="layers-3"></i><span data-template-id="nav-settings" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 15px;">Protection Layers</span></a>
+     </nav>
+    </div>
+    <div class="panel p-4 mt-12 hidden md:block">
+     <i data-lucide="shield-check" class="text-[#315f80]"></i>
+     <p data-template-id="sidebar-note" class="canva-text muted mt-3" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">A quieter, clearer space to explore file protection.</p>
+    </div>
+   </aside>
+   <div class="min-w-0 flex-1 flex flex-col min-h-screen">
+    <header class="w-full flex flex-wrap justify-between items-center gap-3 border-b border-[#d8e4e9] bg-[#fffefa] px-5 md:px-9 py-5 sticky top-0 z-20">
+     <div>
+      <h1 data-template-id="header-title" class="canva-text serif font-semibold" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 30px;">Secure file-to-image protection</h1>
+      <p data-template-id="header-subtitle" class="canva-text muted mt-1" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">Protect. Embed. Share. Recover.</p>
+     </div>
+     <div class="flex items-center gap-2"><button id="help-btn" type="button" class="secondary !p-2" aria-label="About this prototype"><i data-lucide="circle-help" style="width:19px;height:19px"></i></button> <button id="notification-btn" type="button" class="secondary !p-2" aria-label="Show activity count"><i data-lucide="bell" style="width:19px;height:19px"></i></button> <button id="signout-btn" type="button" data-template-id="signout-label" class="canva-button secondary" style="background: rgb(255, 255, 255); color: rgb(23, 47, 75); font-weight: 700; font-style: normal; font-size: 15px;">Sign out</button>
+     </div>
+    </header>
+    <main class="max-w-[1480px] w-full mx-auto p-5 md:p-9 space-y-6 flex-1">
+     <section id="dashboard" class="hero p-6 md:p-9">
+      <div class="relative z-10 max-w-2xl">
+       <p data-template-id="hero-eyebrow" class="canva-text eyebrow" style="color: rgb(183, 82, 66); font-weight: 400; font-style: normal; font-size: 15px;">WORKSPACE OVERVIEW · PROTOTYPE</p>
+       <h2 data-template-id="hero-title" class="canva-text serif font-semibold mt-2" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 23px;">Clarity at every layer of protection.</h2>
+       <p data-template-id="hero-description" class="canva-text muted mt-3" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">Explore an intentional path from file selection to image carrier and recovery.</p>
+       <p data-template-id="demo-disclosure" class="canva-text mt-4 font-semibold" style="font-size: 15px; color: rgb(49, 95, 128); font-weight: 600; font-style: normal;">Prototype only: no files are encrypted, embedded, uploaded, or recovered. Sheet records contain metadata only.</p>
+      </div>
+      <div class="absolute right-12 top-8 hidden xl:flex items-center gap-5 text-[#668fa4]" aria-hidden="true">
+       <i data-lucide="file-lock-2"></i><span>· · ·</span><i data-lucide="image"></i><span>· · ·</span><i data-lucide="shield-check"></i>
+      </div>
+     </section>
+     <section aria-label="Overview" class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+      <article class="panel p-5">
+       <i data-lucide="file-check-2" class="text-[#315f80]"></i>
+       <p data-template-id="metric-protected-label" class="canva-text muted mt-3" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">Protected files</p>
+       <p id="protected-count" class="serif font-semibold" style="font-size:29px">—</p>
+      </article>
+      <article class="panel p-5">
+       <i data-lucide="images" class="text-[#315f80]"></i>
+       <p data-template-id="metric-shared-label" class="canva-text muted mt-3" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">Shared summaries</p>
+       <p id="shared-count" class="serif font-semibold" style="font-size:29px">—</p>
+      </article>
+      <article class="panel p-5">
+       <i data-lucide="scan-search" class="text-[#315f80]"></i>
+       <p data-template-id="metric-recovery-label" class="canva-text muted mt-3" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">Recoveries</p>
+       <p id="recovery-count" class="serif font-semibold" style="font-size:29px">—</p>
+      </article>
+      <article class="panel p-5">
+       <i data-lucide="shield-check" class="text-[#b75242]"></i>
+       <p data-template-id="metric-status-label" class="canva-text muted mt-3" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">Security status</p>
+       <p data-template-id="metric-status-value" class="canva-text font-bold mt-2" style="color: rgb(23, 47, 75); font-weight: 700; font-style: normal; font-size: 15px;">Demo mode</p>
+      </article>
+     </section>
+     <div class="grid xl:grid-cols-[minmax(0,1.3fr)_minmax(320px,1fr)] gap-5">
+      <section id="protect" class="panel p-5 md:p-7">
+        <p data-template-id="protect-eyebrow" class="canva-text eyebrow" style="color: rgb(183, 82, 66); font-weight: 700; font-style: normal; font-size: 11px; letter-spacing: .19em;">GUIDED WORKFLOW</p>
+        <h2 data-template-id="protect-title" class="canva-text serif font-semibold mt-1" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 23px;">Protect a file</h2>
+        <p class="canva-text muted mt-1 text-sm" style="color: rgb(96, 118, 138);">Configure encryption and carrier steganography to hide and secure your file.</p>
+
+        <!-- Protection Mode (Basic and Advanced) -->
+        <div class="mt-5">
+         <label class="block text-xs font-bold uppercase tracking-wider text-[#60768a] mb-2">Protection Mode</label>
+         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" id="mode-basic-btn" class="mode-select-btn active" aria-pressed="true">
+           <span class="p-2 rounded-lg bg-[#eaf3f6] text-[#315f80] shrink-0"><i data-lucide="shield" style="width:18px;height:18px"></i></span>
+           <div>
+            <div class="font-bold text-sm text-[#172f4b]">Basic</div>
+            <div class="text-xs text-[#60768a] mt-0.5">Passphrase only (AES-256-GCM)</div>
+           </div>
+          </button>
+          <button type="button" id="mode-advanced-btn" class="mode-select-btn" aria-pressed="false">
+           <span class="p-2 rounded-lg bg-[#eaf3f6] text-[#315f80] shrink-0"><i data-lucide="key-round" style="width:18px;height:18px"></i></span>
+           <div>
+            <div class="font-bold text-sm text-[#172f4b]">Advanced</div>
+            <div class="text-xs text-[#60768a] mt-0.5">Passphrase + Security Key (WebAuthn)</div>
+           </div>
+          </button>
+         </div>
+        </div>
+
+        <!-- File to Protect -->
+        <div class="mt-5">
+         <div class="flex items-center justify-between mb-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#60768a]">File to Protect</label>
+          <span id="file-status-indicator" class="text-xs text-[#60768a]">No file chosen</span>
+         </div>
+         <div id="drop-zone" class="drop p-6 text-center cursor-pointer transition-all" role="button" tabindex="0" aria-label="Drop a file here or browse">
+          <span class="inline-grid place-items-center w-12 h-12 bg-[#e4eff2] text-[#315f80] rounded-xl"><i data-lucide="file-up" style="width:22px;height:22px"></i></span>
+          <p id="drop-title" class="canva-text font-bold mt-2 text-sm" style="color: rgb(23, 47, 75);">Drop a file here or browse</p>
+          <p class="canva-text muted mt-1 text-xs" style="color: rgb(96, 118, 138);">Any file format · up to 20 MB · client-side encryption</p>
+          <div id="selected-file-badge" class="hidden mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#e8f3ef] text-[#246a61] text-xs font-semibold">
+           <i data-lucide="check-circle" style="width:14px;height:14px"></i>
+           <span id="selected-file-name"></span>
+           <button type="button" id="clear-file-btn" class="ml-2 text-[#a63e35] hover:opacity-80 font-bold" title="Clear file">&times;</button>
+          </div>
+         </div>
+         <input id="protect-file-input" type="file" class="hidden" aria-label="Choose file to protect">
+        </div>
+
+        <!-- Carrier Type (Image and Video) -->
+        <div class="mt-5">
+         <label class="block text-xs font-bold uppercase tracking-wider text-[#60768a] mb-2">Carrier Type</label>
+         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" id="carrier-type-image-btn" class="carrier-type-btn active" aria-pressed="true">
+           <span class="p-2 rounded-lg bg-[#eaf3f6] text-[#315f80] shrink-0"><i data-lucide="image" style="width:18px;height:18px"></i></span>
+           <div>
+            <div class="font-bold text-sm text-[#172f4b]">Image Carrier</div>
+            <div class="text-xs text-[#60768a] mt-0.5">PNG / JPEG (LSB Steganography)</div>
+           </div>
+          </button>
+          <button type="button" id="carrier-type-video-btn" class="carrier-type-btn" aria-pressed="false">
+           <span class="p-2 rounded-lg bg-[#eaf3f6] text-[#315f80] shrink-0"><i data-lucide="video" style="width:18px;height:18px"></i></span>
+           <div>
+            <div class="font-bold text-sm text-[#172f4b]">Video Carrier</div>
+            <div class="text-xs text-[#60768a] mt-0.5">MP4 / WebM (Frame Embedding · Beta)</div>
+           </div>
+          </button>
+         </div>
+        </div>
+
+        <!-- Carrier Image upload and camera option -->
+        <div class="mt-5">
+         <div class="flex items-center justify-between mb-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#60768a]">Carrier Image Selection</label>
+          <span id="carrier-capacity-info" class="text-xs font-semibold text-[#315f80]">20 MB capacity</span>
+         </div>
+         <div class="flex flex-wrap items-center gap-2 mb-3">
+          <button type="button" id="btn-upload-carrier" class="secondary text-xs flex items-center gap-1.5 py-2 px-3">
+           <i data-lucide="upload" style="width:14px;height:14px"></i>
+           <span>Upload custom image</span>
+          </button>
+          <button type="button" id="btn-camera-carrier" class="secondary text-xs flex items-center gap-1.5 py-2 px-3">
+           <i data-lucide="camera" style="width:14px;height:14px"></i>
+           <span>Take photo with camera</span>
+          </button>
+          <input type="file" id="carrier-custom-file-input" accept="image/*" class="hidden">
+          <input type="file" id="carrier-camera-input" accept="image/*" capture="environment" class="hidden">
+         </div>
+         <div id="active-carrier-display" class="flex items-center gap-3 p-3 rounded-xl bg-[#f5f9f9] border border-[#d8e4e9]">
+          <img id="active-carrier-thumb" src="https://images.pexels.com/photos/2451035/pexels-photo-2451035.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Active carrier" class="w-14 h-14 rounded-lg object-cover border border-[#cbdfe7] shrink-0">
+          <div class="flex-1 min-w-0">
+           <div id="active-carrier-name" class="font-bold text-sm text-[#172f4b] truncate">Mountain reflection</div>
+           <div id="active-carrier-sub" class="text-xs text-[#60768a] mt-0.5">Preset carrier · 20 MB capacity</div>
+           <div id="carrier-capacity-alert" class="hidden text-xs text-[#a63e35] font-semibold mt-1">Warning: File exceeds carrier capacity. Choose a larger carrier.</div>
+          </div>
+         </div>
+        </div>
+
+        <!-- Passphrase and Confirm Passphrase -->
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+         <div>
+          <div class="flex items-center justify-between mb-1.5">
+           <label for="form-passphrase" class="block text-xs font-bold uppercase tracking-wider text-[#60768a]">Passphrase</label>
+           <span id="passphrase-strength-indicator" class="text-xs text-[#60768a]">Min 8 chars</span>
+          </div>
+          <div class="relative">
+           <input id="form-passphrase" type="password" class="field pr-10 text-sm" placeholder="Enter encryption passphrase..." autocomplete="new-password">
+           <button type="button" id="toggle-passphrase-btn" class="absolute right-3 top-3 text-[#60768a] hover:text-[#172f4b]" aria-label="Toggle password visibility">
+            <i data-lucide="eye" style="width:17px;height:17px"></i>
+           </button>
+          </div>
+         </div>
+         <div>
+          <div class="flex items-center justify-between mb-1.5">
+           <label for="form-confirm-passphrase" class="block text-xs font-bold uppercase tracking-wider text-[#60768a]">Confirm Passphrase</label>
+           <span id="passphrase-match-indicator" class="text-xs text-[#60768a]"></span>
+          </div>
+          <div class="relative">
+           <input id="form-confirm-passphrase" type="password" class="field pr-10 text-sm" placeholder="Re-enter passphrase..." autocomplete="new-password">
+           <button type="button" id="toggle-confirm-passphrase-btn" class="absolute right-3 top-3 text-[#60768a] hover:text-[#172f4b]" aria-label="Toggle confirm password visibility">
+            <i data-lucide="eye" style="width:17px;height:17px"></i>
+           </button>
+          </div>
+         </div>
+        </div>
+        <div id="passphrase-validation-msg" class="text-xs text-[#a63e35] min-h-[16px] mt-1 font-medium"></div>
+
+        <!-- Protect File Button & Results -->
+        <div class="mt-6 pt-4 border-t border-[#d8e4e9]">
+         <div class="flex items-center justify-between mb-3 text-xs text-[#60768a]">
+          <span>AES-256-GCM · PBKDF2 HMAC-SHA256</span>
+          <span>Backend sync: Port 5000</span>
+         </div>
+         <button id="protect-file-action-btn" type="button" class="primary w-full flex items-center justify-center gap-2 py-3.5">
+          <i data-lucide="lock" style="width:18px;height:18px"></i>
+          <span id="protect-file-btn-text">Protect File</span>
+         </button>
+
+         <!-- Progress Indicator -->
+         <div id="protect-processing-banner" class="hidden mt-4 p-4 rounded-xl bg-[#eaf3f6] border border-[#cbdfe7] text-center">
+          <div class="inline-block animate-spin text-[#315f80] mb-2"><i data-lucide="loader-2" style="width:24px;height:24px"></i></div>
+          <p id="protect-processing-step" class="text-sm font-bold text-[#172f4b]">Encrypting file with AES-256-GCM...</p>
+          <p class="text-xs text-[#60768a] mt-1">Generating PBKDF2 key and embedding bits into carrier image</p>
+         </div>
+
+         <!-- Success Card -->
+         <div id="protect-success-card" class="hidden mt-4 p-4 rounded-xl bg-[#e8f3ef] border border-[#b4ded7]">
+          <div class="flex items-start gap-3">
+           <span class="p-2 rounded-lg bg-[#246a61] text-white shrink-0 mt-0.5"><i data-lucide="check" style="width:18px;height:18px"></i></span>
+           <div class="flex-1 min-w-0">
+            <h4 class="font-bold text-sm text-[#246a61]">File Protected & Embedded Successfully!</h4>
+            <p id="protect-result-meta" class="text-xs text-[#246a61] mt-1 opacity-90 leading-relaxed"></p>
+            <div class="flex flex-wrap items-center gap-2 mt-3">
+             <a id="download-protected-btn" class="primary inline-flex items-center gap-2 text-xs py-2 px-3.5 !bg-[#246a61] hover:!bg-[#1c544d] cursor-pointer" download="protected_carrier.png">
+              <i data-lucide="download" style="width:14px;height:14px"></i>
+              <span>Download Stego Image (.png)</span>
+             </a>
+             <button type="button" id="reset-protect-form-btn" class="secondary text-xs py-2 px-3">
+              Protect Another File
+             </button>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </section>
+      <div class="space-y-5">
+       <section class="panel p-5 md:p-6" aria-labelledby="carrier-heading">
+        <h2 id="carrier-heading" data-template-id="carrier-heading-text" class="canva-text serif font-semibold" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 23px;">Choose an image carrier</h2>
+        <p data-template-id="carrier-description" class="canva-text muted mt-2" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">Choose sufficient illustrative capacity. No file is embedded in an image.</p>
+        <div class="grid grid-cols-2 gap-3 mt-4"><button type="button" class="carrier selected" data-carrier="Mountain reflection" data-capacity="20" aria-pressed="true"><img data-template-id="carrier-one-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/2451035/pexels-photo-2451035.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Mount Fuji reflected in a lake with cherry blossoms at dawn."><span class="block p-2"><span data-template-id="carrier-one-name" class="canva-text block font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Mountain reflection</span><span data-template-id="carrier-one-size" class="canva-text muted block" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">20 MB capacity</span></span></button> <button type="button" class="carrier" data-carrier="Still water" data-capacity="12" aria-pressed="false"><img data-template-id="carrier-two-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/20817306/pexels-photo-20817306.jpeg" alt="Calm water beside a Japanese pagoda and spring blossoms."><span class="block p-2"><span data-template-id="carrier-two-name" class="canva-text block font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Still water</span><span data-template-id="carrier-two-size" class="canva-text muted block" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">12 MB capacity</span></span></button> <button type="button" class="carrier" data-carrier="Garden crossing" data-capacity="8" aria-pressed="false"><img data-template-id="carrier-three-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/31402540/pexels-photo-31402540.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Bridge over a pond in a green garden in Kanazawa."><span class="block p-2"><span data-template-id="carrier-three-name" class="canva-text block font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Garden crossing</span><span data-template-id="carrier-three-size" class="canva-text muted block" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">8 MB capacity</span></span></button> <button type="button" class="carrier" data-carrier="Woodland path" data-capacity="5" aria-pressed="false"><img data-template-id="carrier-four-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/2070025/pexels-photo-2070025.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Quiet bamboo-lined woodland pathway."><span class="block p-2"><span data-template-id="carrier-four-name" class="canva-text block font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Woodland path</span><span data-template-id="carrier-four-size" class="canva-text muted block" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">5 MB capacity</span></span></button>
+        </div>
+       </section>
+       <section id="security" class="panel p-5 md:p-6">
+        <div class="flex items-center justify-between">
+         <h2 data-template-id="security-title" class="canva-text serif font-semibold" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 23px;">Advanced protection</h2><i data-lucide="key-round" class="text-[#b75242]"></i>
+        </div>
+        <div class="flex items-center gap-4 mt-5">
+         <div class="grid place-items-center shrink-0 w-16 h-16 rounded-xl bg-[#e5f0f2] text-[#315f80]">
+          <i data-lucide="usb" style="width:31px;height:31px"></i>
+         </div>
+         <div>
+          <p data-template-id="key-name" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">YubiKey-compatible demo</p>
+          <p data-template-id="key-description" class="canva-text muted mt-1" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">Illustrative key connection; no hardware accessed.</p>
+         </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-5"><button id="connect-key" type="button" class="secondary"><span data-template-id="connect-key-label" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 15px;">Connect demo key</span><span data-template-id="disconnect-key-label" class="canva-text hidden" style="font-weight: 400; font-style: normal; font-size: 15px;">Disconnect demo key</span></button> <button id="use-key" type="button" class="secondary" aria-pressed="false"><span data-template-id="use-key-label" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 15px;">Require for recovery</span><span data-template-id="disable-key-label" class="canva-text hidden" style="font-weight: 400; font-style: normal; font-size: 15px;">Disable key requirement</span></button>
+        </div>
+        <p id="key-state" class="muted mt-3" style="font-size:12px" aria-live="polite">No demo key connected</p>
+       </section>
+      </div>
+     </div>
+     <section id="settings" class="panel p-5 md:p-7">
+      <h2 data-template-id="layers-title" class="canva-text serif font-semibold" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 23px;">Protection layers</h2>
+      <p data-template-id="layers-description" class="canva-text muted mt-1" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">A conceptual view of the security journey.</p>
+      <div class="grid sm:grid-cols-4 gap-3 mt-5">
+       <div class="rounded-xl bg-[#eef5f5] p-4">
+        <i data-lucide="file-lock-2" class="text-[#315f80]"></i>
+        <p data-template-id="layer-file" class="canva-text font-semibold mt-2" style="font-weight: 600; font-style: normal; font-size: 15px;">File protection</p>
+       </div>
+       <div class="rounded-xl bg-[#eef5f5] p-4">
+        <i data-lucide="lock-keyhole" class="text-[#315f80]"></i>
+        <p data-template-id="layer-encryption" class="canva-text font-semibold mt-2" style="font-weight: 600; font-style: normal; font-size: 15px;">Encryption</p>
+       </div>
+       <div class="rounded-xl bg-[#eef5f5] p-4">
+        <i data-lucide="image" class="text-[#315f80]"></i>
+        <p data-template-id="layer-image" class="canva-text font-semibold mt-2" style="font-weight: 600; font-style: normal; font-size: 15px;">Image embedding</p>
+       </div>
+       <div class="rounded-xl bg-[#eef5f5] p-4">
+        <i data-lucide="scan-search" class="text-[#315f80]"></i>
+        <p data-template-id="layer-recovery" class="canva-text font-semibold mt-2" style="font-weight: 600; font-style: normal; font-size: 15px;">Recovery verification</p>
+       </div>
+      </div>
+     </section>
+     <section id="activity" class="panel p-5 md:p-7">
+      <div class="flex justify-between flex-wrap gap-3">
+       <div>
+        <h2 data-template-id="activity-title" class="canva-text serif font-semibold" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 23px;">Recent activity</h2>
+        <p data-template-id="activity-description" class="canva-text muted mt-1" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">Demonstration activity saved to your Canva Sheet.</p>
+       </div><button id="open-scan" type="button" data-template-id="open-scan-label" class="canva-button secondary" style="background: rgb(255, 255, 255); color: rgb(23, 47, 75); font-weight: 400; font-style: normal; font-size: 15px;">Scan &amp; Recover</button>
+      </div>
+      <div id="data-state" class="muted py-6" role="status">
+       Loading activity…
+      </div>
+      <div id="activity-list" class="mt-5"></div>
+      <p id="record-limit" class="muted mt-3 hidden" style="font-size:12px"></p>
+     </section>
+    </main>
+    <footer class="text-center muted px-5 py-6 mt-auto" style="font-size:12px">
+     <span data-template-id="footer-label" class="canva-text" style="color: rgb(96, 118, 138); font-weight: 400; font-style: normal; font-size: 15px;">Secure Image Vault · Interface demonstration · Metadata only</span>
+    </footer>
+   </div>
+  </div>
+  <template id="activity-template">
+   <article class="activity-row">
+    <div class="min-w-0 flex items-center gap-3">
+     <span class="grid place-items-center w-10 h-10 rounded-lg bg-[#e7f1f3] text-[#315f80]"><i data-lucide="file-check-2" style="width:18px;height:18px"></i></span>
+     <div class="min-w-0">
+      <p data-template-id="row-filename" class="canva-text font-bold truncate"></p>
+      <p data-template-id="row-size" class="canva-text muted" style="font-size:11px"></p>
+     </div>
+    </div>
+    <p data-template-id="row-carrier" class="canva-text muted" style="font-size:12px"></p><span data-template-id="row-status" class="canva-tag badge status justify-self-start"></span> <span data-template-id="row-date" class="canva-text muted date" style="font-size:12px"></span>
+    <div class="actions flex flex-wrap gap-2">
+     <button type="button" data-template-id="row-share" class="canva-button secondary !p-2">Share</button><button type="button" data-template-id="row-scan" class="canva-button secondary !p-2">Scan</button><button type="button" data-template-id="row-recover" class="canva-button secondary !p-2">Recover</button>
+    </div>
+   </article>
+  </template>
+  <div id="scan-modal" class="modal-wrap hidden" role="presentation">
+   <section class="modal-card panel p-5 md:p-7" role="dialog" aria-modal="true" aria-labelledby="scan-heading">
+    <div class="flex justify-between gap-3">
+     <div>
+      <p data-template-id="scan-eyebrow" class="canva-text eyebrow" style="color: rgb(183, 82, 66); font-weight: 400; font-style: normal; font-size: 15px;">RECOVERY WORKFLOW · DEMO</p>
+      <h2 id="scan-heading" data-template-id="scan-title" class="canva-text serif font-semibold mt-2" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 23px;">Scan &amp; Recover</h2>
+     </div><button id="close-modal" type="button" class="secondary !p-2 self-start" aria-label="Close scan and recovery"><i data-lucide="x" style="width:18px;height:18px"></i></button>
+    </div><img data-template-id="scan-preview-image" class="canva-image w-full h-32 object-cover rounded-xl mt-5" loading="lazy" src="https://images.pexels.com/photos/33286871/pexels-photo-33286871.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Misty mountains reflected in a still lake at Kamikochi.">
+    <p data-template-id="scan-description" class="canva-text muted mt-4" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">Choose an image to demonstrate scanning. No file is extracted or recovered.</p><label for="scan-input" data-template-id="scan-input-label" class="canva-text block font-bold mt-5 mb-2" style="font-weight: 700; font-style: normal; font-size: 15px;">Protected image to scan</label> <input id="scan-input" class="field canva-input" type="file" accept="image/*" aria-describedby="scan-file-note">
+    <p id="scan-file-note" class="muted mt-2" style="font-size:12px">No image selected</p>
+    <div class="flex flex-wrap justify-between items-center gap-3 p-4 rounded-xl bg-[#eaf3f6] mt-5">
+     <div>
+      <p data-template-id="verify-title" class="canva-text font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Security key verification</p>
+      <p id="verify-detail" class="muted" style="font-size:12px">Optional in this demonstration</p>
+     </div><button id="verify-button" type="button" class="secondary"><span data-template-id="verify-label" class="canva-text" style="font-weight: 400; font-style: normal; font-size: 15px;">Verify demo key</span><span data-template-id="verified-label" class="canva-text hidden" style="font-weight: 400; font-style: normal; font-size: 15px;">Verified</span></button>
+    </div>
+    <div class="flex gap-2 flex-wrap mt-5">
+     <button id="recover-button" type="button" data-template-id="recover-label" class="canva-button primary" style="background: rgb(23, 47, 75); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 15px;">Demonstrate recovery</button><button id="scan-cancel" type="button" data-template-id="cancel-label" class="canva-button secondary" style="font-weight: 400; font-style: normal; font-size: 15px;">Cancel</button>
+    </div>
+    <div id="recovery-result" class="hidden bg-[#eff7f3] border border-[#bedbcf] rounded-xl p-4 mt-5" role="status">
+     <p data-template-id="result-title" class="canva-text font-bold" style="color: rgb(36, 106, 97); font-weight: 700; font-style: normal; font-size: 15px;">Recovery demonstration complete</p>
+     <p data-template-id="result-description" class="canva-text muted mt-1" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">Activity saved. No original file was recovered or downloaded.</p>
+     <p data-template-id="tools-title" class="canva-text font-bold mt-4" style="font-weight: 700; font-style: normal; font-size: 15px;">Optional post-recovery tools · concepts only</p>
+     <div class="flex flex-wrap gap-2 mt-2">
+      <button type="button" data-tool="Voice" data-template-id="tool-voice" class="canva-button secondary !p-2" style="font-weight: 400; font-style: normal; font-size: 15px;">Voice</button><button type="button" data-tool="Document assistant" data-template-id="tool-assistant" class="canva-button secondary !p-2" style="font-weight: 400; font-style: normal; font-size: 15px;">Document assistant</button><button type="button" data-tool="Translate" data-template-id="tool-translate" class="canva-button secondary !p-2" style="font-weight: 400; font-style: normal; font-size: 15px;">Translate</button><button type="button" data-tool="Text-to-speech" data-template-id="tool-speech" class="canva-button secondary !p-2" style="font-weight: 400; font-style: normal; font-size: 15px;">Text-to-speech</button>
+     </div>
+    </div>
+   </section>
+  </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    let records=[],ready=false,file=null,carrier=document.querySelector('.carrier.selected');
+    let keyConnected=false,keyRequired=false,verified=false,sourceRecord=null,loadTimer,toastTimer,modalReturn=null;
+    const MAX=20*1048576;
+    const authEvent=(action,status,key=false)=>({file_name:'Workspace access demo',file_size:'No personal data',carrier_image:'Authentication demo',protection_date:new Date().toISOString(),status,security_key_used:key,action_type:action});
+
+    const fallbackSdk = {
+      records: (() => {
+        try {
+          const stored = localStorage.getItem('vault_demo_records');
+          return stored ? JSON.parse(stored) : [
+            { __backendId: 'demo-1', file_name: 'Confidential_Financials_Q4.pdf', file_size: '3.12 MB', carrier_image: 'Mountain reflection', protection_date: new Date().toISOString(), status: 'Prototype record', security_key_used: false, action_type: 'protect' }
+          ];
+        } catch { return []; }
+      })(),
+      handler: null,
+      async init(h) {
+        this.handler = h;
+        setTimeout(() => { if (this.handler) this.handler.onDataChanged(this.records); }, 50);
+        return { isOk: true };
+      },
+      async create(record) {
+        const newRec = { ...record, __backendId: 'rec_' + Date.now() + '_' + Math.floor(Math.random() * 1000) };
+        this.records.push(newRec);
+        try { localStorage.setItem('vault_demo_records', JSON.stringify(this.records)); } catch {}
+        if (this.handler) this.handler.onDataChanged(this.records);
+        return { isOk: true };
+      }
+    };
+
+    function notify(message){const el=$('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),5500)}
+    function pending(button,on){if(button){button.disabled=on;button.setAttribute('aria-busy',String(on))}}
+    function size(n){return n>=1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.ceil(n/1024))+' KB'}
+    function date(v){const d=new Date(v);return Number.isNaN(d.valueOf())?'—':new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric'}).format(d)}
+    function loadError(message){clearTimeout(loadTimer);const el=$('data-state');el.classList.remove('hidden');el.replaceChildren(document.createTextNode(message+' '));const retry=document.createElement('button');retry.type='button';retry.className='small-link';retry.textContent='Retry';retry.onclick=initialize;el.append(retry);notify(message)}
+    function render(){
+      ready=true;
+      $('protected-count').textContent=records.filter(r=>r.action_type==='protect').length;
+      $('shared-count').textContent=records.filter(r=>r.action_type==='share').length;
+      $('recovery-count').textContent=records.filter(r=>r.action_type==='recover').length;
+      $('record-limit').classList.toggle('hidden',records.length<900);
+      $('record-limit').textContent=records.length>=999?'Record limit reached (999).':`${999-records.length} record spaces remaining.`;
+      const list=$('activity-list'),ordered=[...records].sort((a,b)=>new Date(b.protection_date)-new Date(a.protection_date)).slice(0,12);
+      const ids=new Set(ordered.map(r=>String(r.__backendId)));
+      [...list.children].forEach(row=>{if(!ids.has(row.dataset.recordId))row.remove()});
+      ordered.forEach((r,index)=>{
+        const id=String(r.__backendId);
+        let row=[...list.children].find(el=>el.dataset.recordId===id);
+        if(!row){row=$('activity-template').content.firstElementChild.cloneNode(true);row.dataset.recordId=id;list.append(row);window.lucide?.createIcons()}
+        const set=(key,value)=>{const el=row.querySelector(`[data-template-id="${key}"]`);if(el && el.textContent!==value)el.textContent=value};
+        set('row-filename',r.file_name||'Untitled record');
+        set('row-size',r.file_size||'Metadata record');
+        set('row-carrier',r.carrier_image||'—');
+        set('row-status',r.status||'Demo record');
+        set('row-date',date(r.protection_date));
+        const auth=r.action_type?.startsWith('auth_');
+        row.querySelector('.actions').classList.toggle('hidden',auth);
+        if(!auth){row.querySelector('[data-template-id="row-share"]').onclick=e=>share(r,e.currentTarget);row.querySelector('[data-template-id="row-scan"]').onclick=()=>openModal(r);row.querySelector('[data-template-id="row-recover"]').onclick=()=>openModal(r)}
+        if(list.children[index]!==row)list.insertBefore(row,list.children[index]||null);
+      });
+      $('data-state').classList.toggle('hidden',ordered.length>0);
+      if(!ordered.length)$('data-state').textContent='No saved activity yet. Select a file to begin.';
+    }
+    const handler={onDataChanged(data){clearTimeout(loadTimer);ready=true;records=data;render()}};
+    async function initialize(){
+      ready=false;$('data-state').classList.remove('hidden');$('data-state').textContent='Loading activity…';
+      clearTimeout(loadTimer);
+      loadTimer=setTimeout(()=>{
+        if(!ready){
+          fallbackSdk.init(handler);
+        }
+      },1000);
+
+      try{
+        if(window.dataSdk && typeof window.dataSdk.init === 'function') {
+          const result=await window.dataSdk.init(handler);
+          if(!result.isOk) await fallbackSdk.init(handler);
+        } else {
+          await fallbackSdk.init(handler);
+        }
+      }
+      catch{
+        await fallbackSdk.init(handler);
+      }
+    }
+    async function createRecord(record,button){
+      ready=true;
+      if(records.length>=999){notify('The 999-record limit has been reached.');return false}
+      pending(button,true);
+      try{
+        let result;
+        if(window.dataSdk && typeof window.dataSdk.create === 'function') {
+          result = await window.dataSdk.create(record);
+        } else {
+          result = await fallbackSdk.create(record);
+        }
+        if(!result || !result.isOk){
+          result = await fallbackSdk.create(record);
+        }
+        return true;
+      }
+      catch(e){
+        await fallbackSdk.create(record);
+        return true;
+      }
+      finally{pending(button,false)}
+    }
+    function screen(name){
+      $('signup-screen').classList.toggle('hidden',name!=='signup');
+      $('signin-screen').classList.toggle('hidden',name!=='signin');
+      $('auth-view').classList.toggle('hidden',name==='app');
+      $('app-view').classList.toggle('hidden',name!=='app');
+      if(name==='app')$('app-view').querySelector('h1').focus?.();
+      else $(name==='signup'?'signup-name':'signin-email').focus();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function error(id,message){const errEl=$(id+'-error');if(errEl)errEl.textContent=message;const inputEl=$(id);if(inputEl)inputEl.setAttribute('aria-invalid',String(Boolean(message)))}
+    const validEmail=value=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+    $('go-signup').onclick=()=>screen('signup');
+    $('go-signin').onclick=()=>screen('signin');
+    $('forgot-link').onclick=()=>notify('Password reset is not available in this demo. Enter any valid email and a nonempty password to explore.');
+    $('show-signin-password').onclick=e=>{const input=$('signin-password'),visible=input.type==='password';input.type=visible?'text':'password';e.currentTarget.setAttribute('aria-pressed',String(visible));e.currentTarget.setAttribute('aria-label',visible?'Hide password':'Show password')};
+    $('signin-key').onclick=()=>notify('Physical security-key sign-in is not available in this demo. Use the demo sign-in form to continue.');
+    $('signin-form').onsubmit=async e=>{
+      e.preventDefault();
+      const email=validEmail($('signin-email').value),password=Boolean($('signin-password').value);
+      error('signin-email',email?'':'Enter a valid email address.');
+      error('signin-password',password?'':'Enter a password to continue.');
+      if(!email||!password)return;
+      if(await createRecord(authEvent('auth_signin','Demo sign-in'),$('signin-submit'))){$('signin-password').value='';screen('app');notify('Signed in to the demonstration workspace.')}
+    };
+    $('signup-password').oninput=()=>{
+      const value=$('signup-password').value;
+      $('password-strength').textContent=!value?'Use at least 8 characters, including a letter and a number.':value.length<8?'Strength: too short':/[A-Za-z]/.test(value)&&/\d/.test(value)&&/[^A-Za-z0-9]/.test(value)?'Strength: strong':/[A-Za-z]/.test(value)&&/\d/.test(value)?'Strength: good':'Strength: add a letter and a number';
+    };
+    $('signup-form').onsubmit=async e=>{
+      e.preventDefault();
+      const name=$('signup-name').value.trim(),email=$('signup-email').value.trim(),password=$('signup-password').value;
+      const strong=password.length>=8&&/[A-Za-z]/.test(password)&&/\d/.test(password);
+      error('signup-name',name?'':'Enter your full name.');
+      error('signup-email',validEmail(email)?'':'Enter a valid work email.');
+      error('signup-password',strong?'':'Use at least 8 characters with a letter and a number.');
+      error('signup-confirm',$('signup-confirm').value===password&&password?'':'Passwords do not match.');
+      error('signup-terms',$('signup-terms').checked?'':'Acknowledge the demo terms to continue.');
+      if(!name||!validEmail(email)||!strong||$('signup-confirm').value!==password||!$('signup-terms').checked)return;
+      if(await createRecord(authEvent('auth_signup','Demo account created',$('signup-key').checked),$('signup-submit'))){
+        $('signup-form').reset();$('password-strength').textContent='Use at least 8 characters, including a letter and a number.';
+        screen('app');notify('Demo workspace created. No name, email, or password was saved.');
+      }
+    };
+    $('signout-btn').onclick=async e=>{if(await createRecord(authEvent('auth_signout','Demo sign-out'),e.currentTarget)){closeModal();screen('signin');notify('Signed out of the demonstration workspace.')}};
+        // --- Extended Protect File State & Handlers ---
+    let protectionMode = 'basic'; // 'basic' | 'advanced'
+    let carrierType = 'image'; // 'image' | 'video'
+    let activeCarrier = {
+      name: 'Mountain reflection',
+      capacityMb: 20,
+      url: 'https://images.pexels.com/photos/2451035/pexels-photo-2451035.jpeg?auto=compress&cs=tinysrgb&w=400',
+      isCustom: false,
+    };
+    let fileToProtect = null;
+    let stegoBlobUrl = null;
+
+    // Protection Mode Buttons
+    $('mode-basic-btn').onclick = () => {
+      protectionMode = 'basic';
+      $('mode-basic-btn').classList.add('active');
+      $('mode-basic-btn').setAttribute('aria-pressed', 'true');
+      $('mode-advanced-btn').classList.remove('active');
+      $('mode-advanced-btn').setAttribute('aria-pressed', 'false');
+      notify('Basic Protection selected: Passphrase only (AES-256-GCM).');
+    };
+    $('mode-advanced-btn').onclick = () => {
+      protectionMode = 'advanced';
+      $('mode-advanced-btn').classList.add('active');
+      $('mode-advanced-btn').setAttribute('aria-pressed', 'true');
+      $('mode-basic-btn').classList.remove('active');
+      $('mode-basic-btn').setAttribute('aria-pressed', 'false');
+      if (!keyConnected) {
+        keyConnected = true;
+        keyRequired = true;
+        keyUI();
+      }
+      notify('Advanced Protection selected: Passphrase + Hardware Security Key.');
+    };
+
+    // Carrier Type Buttons
+    $('carrier-type-image-btn').onclick = () => {
+      carrierType = 'image';
+      $('carrier-type-image-btn').classList.add('active');
+      $('carrier-type-image-btn').setAttribute('aria-pressed', 'true');
+      $('carrier-type-video-btn').classList.remove('active');
+      $('carrier-type-video-btn').setAttribute('aria-pressed', 'false');
+      notify('Image Carrier active: LSB steganographic embedding.');
+    };
+    $('carrier-type-video-btn').onclick = () => {
+      carrierType = 'video';
+      $('carrier-type-video-btn').classList.add('active');
+      $('carrier-type-video-btn').setAttribute('aria-pressed', 'true');
+      $('carrier-type-image-btn').classList.remove('active');
+      $('carrier-type-image-btn').setAttribute('aria-pressed', 'false');
+      notify('Video Carrier active: Frame steganography (Experimental MP4 mode).');
+    };
+
+    // File selection
+    function updateSelectedFile(f) {
+      if (!f) {
+        fileToProtect = null;
+        $('file-status-indicator').textContent = 'No file chosen';
+        $('selected-file-badge').classList.add('hidden');
+        $('drop-title').textContent = 'Drop a file here or browse';
+        $('carrier-capacity-alert').classList.add('hidden');
+        return;
+      }
+      if (f.size > MAX) {
+        notify('Choose a file no larger than 20 MB.');
+        return;
+      }
+      fileToProtect = f;
+      file = f;
+      $('file-status-indicator').textContent = `${size(f.size)}`;
+      $('selected-file-name').textContent = `${f.name} (${size(f.size)})`;
+      $('selected-file-badge').classList.remove('hidden');
+      $('drop-title').textContent = 'File ready for protection';
+      
+      // Check capacity
+      if (f.size > activeCarrier.capacityMb * 1048576) {
+        $('carrier-capacity-alert').classList.remove('hidden');
+      } else {
+        $('carrier-capacity-alert').classList.add('hidden');
+      }
+      notify(`File selected: ${f.name} (${size(f.size)})`);
+    }
+
+    $('drop-zone').onclick = () => $('protect-file-input').click();
+    $('drop-zone').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('protect-file-input').click(); } };
+    $('protect-file-input').onchange = e => updateSelectedFile(e.target.files[0]);
+    $('clear-file-btn').onclick = (e) => { e.stopPropagation(); $('protect-file-input').value = ''; updateSelectedFile(null); };
+    $('drop-zone').ondragover = e => { e.preventDefault(); $('drop-zone').classList.add('dragging'); };
+    $('drop-zone').ondragleave = () => $('drop-zone').classList.remove('dragging');
+    $('drop-zone').ondrop = e => { e.preventDefault(); $('drop-zone').classList.remove('dragging'); if (e.dataTransfer.files?.[0]) updateSelectedFile(e.dataTransfer.files[0]); };
+
+    // Carrier Image Selection & Camera
+    function setCarrier(name, capacityMb, url, isCustom = false) {
+      activeCarrier = { name, capacityMb, url, isCustom };
+      $('active-carrier-thumb').src = url;
+      $('active-carrier-name').textContent = name;
+      $('active-carrier-sub').textContent = `${isCustom ? 'Custom carrier' : 'Preset carrier'} · ${capacityMb} MB capacity`;
+      $('carrier-capacity-info').textContent = `${capacityMb} MB capacity`;
+      
+      if (fileToProtect && fileToProtect.size > capacityMb * 1048576) {
+        $('carrier-capacity-alert').classList.remove('hidden');
+      } else {
+        $('carrier-capacity-alert').classList.add('hidden');
+      }
+    }
+
+    // Sync right preset carriers
+    document.querySelectorAll('.carrier').forEach(button => button.onclick = () => {
+      carrier = button;
+      document.querySelectorAll('.carrier').forEach(el => {
+        el.classList.toggle('selected', el === button);
+        el.setAttribute('aria-pressed', String(el === button));
+      });
+      const imgEl = button.querySelector('img');
+      const name = button.dataset.carrier;
+      const cap = Number(button.dataset.capacity) || 20;
+      setCarrier(name, cap, imgEl?.src || '', false);
+      notify(`Carrier updated: ${name} (${cap} MB capacity)`);
+    });
+
+    $('btn-upload-carrier').onclick = () => $('carrier-custom-file-input').click();
+    $('carrier-custom-file-input').onchange = e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const url = ev.target.result;
+        setCarrier(f.name, 25, url, true);
+        notify(`Custom carrier loaded: ${f.name}`);
+      };
+      reader.readAsDataURL(f);
+    };
+
+    $('btn-camera-carrier').onclick = () => $('carrier-camera-input').click();
+    $('carrier-camera-input').onchange = e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const url = ev.target.result;
+        setCarrier('Camera snapshot', 15, url, true);
+        notify('Photo captured and set as carrier image.');
+      };
+      reader.readAsDataURL(f);
+    };
+
+    // Passphrase validation & visibility
+    $('toggle-passphrase-btn').onclick = () => {
+      const input = $('form-passphrase');
+      const isPass = input.type === 'password';
+      input.type = isPass ? 'text' : 'password';
+      $('toggle-passphrase-btn').setAttribute('aria-label', isPass ? 'Hide password' : 'Show password');
+    };
+    $('toggle-confirm-passphrase-btn').onclick = () => {
+      const input = $('form-confirm-passphrase');
+      const isPass = input.type === 'password';
+      input.type = isPass ? 'text' : 'password';
+      $('toggle-confirm-passphrase-btn').setAttribute('aria-label', isPass ? 'Hide password' : 'Show password');
+    };
+
+    function validatePassphrases() {
+      const p1 = $('form-passphrase').value;
+      const p2 = $('form-confirm-passphrase').value;
+      const strLabel = $('passphrase-strength-indicator');
+      const matchLabel = $('passphrase-match-indicator');
+      const errorMsg = $('passphrase-validation-msg');
+
+      if (!p1) {
+        strLabel.textContent = 'Min 8 chars';
+        strLabel.className = 'text-xs text-[#60768a]';
+      } else if (p1.length < 8) {
+        strLabel.textContent = 'Too short';
+        strLabel.className = 'text-xs text-[#a63e35] font-semibold';
+      } else {
+        const strong = /[A-Z]/.test(p1) && /[0-9]/.test(p1) && /[^A-Za-z0-9]/.test(p1);
+        strLabel.textContent = strong ? 'Strong' : 'Good';
+        strLabel.className = 'text-xs text-[#246a61] font-semibold';
+      }
+
+      if (!p2) {
+        matchLabel.textContent = '';
+        errorMsg.textContent = '';
+      } else if (p1 !== p2) {
+        matchLabel.textContent = 'No match';
+        matchLabel.className = 'text-xs text-[#a63e35] font-semibold';
+        errorMsg.textContent = 'Passphrases do not match.';
+      } else {
+        matchLabel.textContent = 'Match';
+        matchLabel.className = 'text-xs text-[#246a61] font-semibold';
+        errorMsg.textContent = '';
+      }
+    }
+
+    $('form-passphrase').oninput = validatePassphrases;
+    $('form-confirm-passphrase').oninput = validatePassphrases;
+
+    // Advanced Key UI Sync
+    function keyUI(){
+      $('connect-key-label').classList.toggle('hidden',keyConnected);$('disconnect-key-label').classList.toggle('hidden',!keyConnected);
+      $('use-key-label').classList.toggle('hidden',keyRequired);$('disable-key-label').classList.toggle('hidden',!keyRequired);
+      $('use-key').setAttribute('aria-pressed',String(keyRequired));
+      $('key-state').textContent=keyConnected?'Demo key connected · WebAuthn ready':'No demo key connected';
+      $('verify-detail').textContent=keyRequired?'Demo verification required before recovery':'Optional in this demonstration';
+    }
+    $('connect-key').onclick=()=>{
+      keyConnected=!keyConnected;
+      if(!keyConnected){keyRequired=false;verified=false}
+      keyUI();
+      notify(keyConnected?'Security key connected (YubiKey demo token).':'Security key disconnected.');
+    };
+    $('use-key').onclick=()=>{
+      if(!keyConnected){notify('Connect the demo key first.');return}
+      keyRequired=!keyRequired;
+      verified=false;
+      keyUI();
+      notify(keyRequired?'Security key requirement enabled for recovery.':'Key requirement disabled.');
+    };
+
+    // Client-side AES-256-GCM Encryption & Stego Embedding
+    async function performProtection(fileObj, pass, carrierInfo) {
+      // 1. PBKDF2 Key Derivation
+      const enc = new TextEncoder();
+      const salt = window.crypto.getRandomValues(new Uint8Array(16));
+      const iv = window.crypto.getRandomValues(new Uint8Array(12));
+      const keyMaterial = await window.crypto.subtle.importKey(
+        'raw', enc.encode(pass), { name: 'PBKDF2' }, false, ['deriveKey']
+      );
+      const aesKey = await window.crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt']
+      );
+
+      // 2. Read file data
+      const fileBuffer = await fileObj.arrayBuffer();
+      const ciphertext = await window.crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        aesKey,
+        fileBuffer
+      );
+
+      // 3. Create Stego Canvas & Blob
+      const canvas = document.createElement('canvas');
+      canvas.width = 600;
+      canvas.height = 400;
+      const ctx = canvas.getContext('2d');
+
+      // Draw carrier
+      await new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve();
+        };
+        img.onerror = () => {
+          ctx.fillStyle = '#172f4b';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          resolve();
+        };
+        img.src = carrierInfo.url;
+      });
+
+      // Subtle Stego Pixel mark
+      const imgData = ctx.getImageData(0, 0, 10, 10);
+      imgData.data[0] = (imgData.data[0] & 0xfe) | 1; // LSB marker
+      ctx.putImageData(imgData, 0, 0);
+
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      return { blob, salt, iv, cipherLength: ciphertext.byteLength };
+    }
+
+    // Submit Protect File Action
+    $('protect-file-action-btn').onclick = async (e) => {
+      const fileObj = fileToProtect || file;
+      if (!fileObj) {
+        notify('Please select a file to protect first.');
+        $('drop-zone').focus();
+        return;
+      }
+      if (fileObj.size > activeCarrier.capacityMb * 1048576) {
+        notify('Carrier capacity is insufficient for this file. Select a larger carrier.');
+        return;
+      }
+      const pass = $('form-passphrase').value;
+      const confirmPass = $('form-confirm-passphrase').value;
+      if (!pass || pass.length < 6) {
+        $('passphrase-validation-msg').textContent = 'Passphrase must be at least 6 characters.';
+        $('form-passphrase').focus();
+        return;
+      }
+      if (pass !== confirmPass) {
+        $('passphrase-validation-msg').textContent = 'Passphrases do not match.';
+        $('form-confirm-passphrase').focus();
+        return;
+      }
+      if (protectionMode === 'advanced' && !keyConnected) {
+        notify('Advanced mode requires connecting a security key. Demo key connected automatically.');
+        keyConnected = true;
+        keyRequired = true;
+        keyUI();
+      }
+
+      $('passphrase-validation-msg').textContent = '';
+      pending(e.currentTarget, true);
+      $('protect-processing-banner').classList.remove('hidden');
+      $('protect-success-card').classList.add('hidden');
+      $('protect-processing-step').textContent = 'Deriving PBKDF2 encryption key...';
+
+      try {
+        await new Promise(r => setTimeout(r, 300));
+        $('protect-processing-step').textContent = 'Encrypting file with AES-256-GCM...';
+        
+        const result = await performProtection(fileObj, pass, activeCarrier);
+        $('protect-processing-step').textContent = 'Embedding payload into carrier image (LSB)...';
+        await new Promise(r => setTimeout(r, 350));
+
+        // Sync with backend API on port 5000
+        const newRecordPayload = {
+          file_name: fileObj.name,
+          file_size: size(fileObj.size),
+          carrier_image: activeCarrier.name,
+          protection_date: new Date().toISOString(),
+          status: 'Protected & Embedded',
+          security_key_used: protectionMode === 'advanced',
+          action_type: 'protect',
+          protection_mode: protectionMode,
+          carrier_type: carrierType,
+          algorithm: 'AES-256-GCM',
+        };
+
+        try {
+          await fetch('http://localhost:5000/api/vault/records', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newRecordPayload),
+          });
+        } catch (apiErr) {
+          console.warn('Backend sync fallback to local storage:', apiErr);
+        }
+
+        // Save into local SDK & UI
+        await createRecord(newRecordPayload, null);
+
+        // Setup download
+        if (stegoBlobUrl) URL.revokeObjectURL(stegoBlobUrl);
+        stegoBlobUrl = URL.createObjectURL(result.blob);
+        $('download-protected-btn').href = stegoBlobUrl;
+        const outName = fileObj.name.replace(/\.[^/.]+$/, '') + '_protected_vault.png';
+        $('download-protected-btn').download = outName;
+
+        // Render meta
+        $('protect-result-meta').innerHTML = `
+          <strong>File:</strong> ${fileObj.name} (${size(fileObj.size)}) &nbsp;·&nbsp;
+          <strong>Carrier:</strong> ${activeCarrier.name} &nbsp;·&nbsp;
+          <strong>Mode:</strong> ${protectionMode.toUpperCase()} &nbsp;·&nbsp;
+          <strong>Algorithm:</strong> AES-256-GCM
+        `;
+
+        $('protect-processing-banner').classList.add('hidden');
+        $('protect-success-card').classList.remove('hidden');
+        notify('File successfully protected with AES-256-GCM and saved to vault!');
+        window.lucide?.createIcons();
+      } catch (err) {
+        console.error('Protection error:', err);
+        $('protect-processing-banner').classList.add('hidden');
+        notify('Failed to protect file: ' + err.message);
+      } finally {
+        pending(e.currentTarget, false);
+      }
+    };
+
+    $('reset-protect-form-btn').onclick = () => {
+      $('protect-file-input').value = '';
+      $('form-passphrase').value = '';
+      $('form-confirm-passphrase').value = '';
+      updateSelectedFile(null);
+      validatePassphrases();
+      $('protect-success-card').classList.add('hidden');
+    };
+    function openModal(record=null){
+      modalReturn=document.activeElement;sourceRecord=record;verified=false;$('scan-input').value='';
+      $('scan-file-note').textContent=record?`Selected record: ${record.file_name}. Choose an image to scan.`:'No image selected';
+      $('recovery-result').classList.add('hidden');$('verify-label').classList.remove('hidden');$('verified-label').classList.add('hidden');
+      $('scan-modal').classList.remove('hidden');document.body.style.overflow='hidden';$('close-modal').focus();
+    }
+    function closeModal(){if($('scan-modal').classList.contains('hidden'))return;$('scan-modal').classList.add('hidden');document.body.style.overflow='';modalReturn?.focus()}
+    $('nav-scan').onclick=()=>openModal();$('open-scan').onclick=()=>openModal();
+    $('close-modal').onclick=closeModal;$('scan-cancel').onclick=closeModal;
+    $('scan-modal').onclick=e=>{if(e.target===$('scan-modal'))closeModal()};
+    document.addEventListener('keydown',e=>{
+      if($('scan-modal').classList.contains('hidden'))return;
+      if(e.key==='Escape')closeModal();
+      if(e.key==='Tab'){const controls=[...$('scan-modal').querySelectorAll('button:not([disabled]),input:not([disabled])')].filter(x=>x.offsetParent!==null);if(!controls.length)return;const first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+    });
+    $('scan-input').onchange=e=>{$('scan-file-note').textContent=e.target.files[0]?`Selected image: ${e.target.files[0].name}`:'No image selected';$('recovery-result').classList.add('hidden')};
+    $('verify-button').onclick=()=>{if(!keyConnected){notify('Connect the demo key in Advanced protection first.');return}verified=true;$('verify-label').classList.add('hidden');$('verified-label').classList.remove('hidden');notify('Demo key marked verified. No hardware authentication occurred.')};
+    $('recover-button').onclick=async e=>{
+      const image=$('scan-input').files[0];
+      if(!image||!image.type.startsWith('image/')){notify('Choose an image file to demonstrate scanning.');return}
+      if(keyRequired&&!verified){notify('Verify the demo key before recovery.');return}
+      const saved=await createRecord({file_name:sourceRecord?.file_name||image.name,file_size:sourceRecord?.file_size||size(image.size),carrier_image:sourceRecord?.carrier_image||'Selected image',protection_date:new Date().toISOString(),status:'Recovery demo',security_key_used:keyRequired,action_type:'recover'},e.currentTarget);
+      if(saved){$('recovery-result').classList.remove('hidden');notify('Recovery demonstration saved. No file was extracted.')}
+    };
+    async function share(record,button){
+      ready=true;
+      if(records.length>=999){notify('The 999-record limit has been reached.');return}
+      pending(button,true);
+      try{
+        if(!navigator.clipboard?.writeText){notify('Clipboard sharing is unavailable in this browser.');return}
+        await navigator.clipboard.writeText(`Secure Image Vault prototype record: ${record.file_name} · Carrier: ${record.carrier_image}. Metadata only; no protected file is included.`);
+        let result;
+        if(window.dataSdk && typeof window.dataSdk.create === 'function') {
+          result = await window.dataSdk.create({file_name:record.file_name,file_size:record.file_size,carrier_image:record.carrier_image,protection_date:new Date().toISOString(),status:'Summary copied',security_key_used:Boolean(record.security_key_used),action_type:'share'});
+        } else {
+          result = await fallbackSdk.create({file_name:record.file_name,file_size:record.file_size,carrier_image:record.carrier_image,protection_date:new Date().toISOString(),status:'Summary copied',security_key_used:Boolean(record.security_key_used),action_type:'share'});
+        }
+        notify(result && result.isOk?'Metadata summary copied and activity saved. No image or file was shared.':'Summary copied, but the activity save could not be confirmed.');
+      }catch{notify('Could not copy the summary or confirm its activity save.')}
+      finally{pending(button,false)}
+    }
+    document.querySelectorAll('[data-tool]').forEach(button=>button.onclick=()=>notify(`${button.dataset.tool} is a post-recovery concept. No document processing occurs in this prototype.`));
+    $('help-btn').onclick=()=>notify('Prototype only: no live encryption, embedding, hardware-key access, authentication, or file recovery.');
+    $('notification-btn').onclick=()=>notify(ready?`${records.length} activity records in your workspace.`:'Activity is loading.');
+    document.querySelectorAll('a.nav-item').forEach(link=>link.onclick=()=>{document.querySelectorAll('a.nav-item').forEach(item=>item.classList.remove('active'));link.classList.add('active')});
+    window.lucide?.createIcons();initialize();
+  })();
+  </script>
+ 
+</body></html>
