@@ -5,7 +5,15 @@ import { colors, spacing } from '../../theme';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useVaultStore } from '../../store/useVaultStore';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  title?: string;
+  subtitle?: string;
+}
+
+export const Header: React.FC<HeaderProps> = ({
+  title = 'Secure Image Vault',
+  subtitle = 'Protect. Embed. Share. Recover.',
+}) => {
   const logout = useAuthStore((state) => state.logout);
   const showToast = useVaultStore((state) => state.showToast);
   const records = useVaultStore((state) => state.records);
@@ -17,8 +25,8 @@ export const Header: React.FC = () => {
           <ShieldCheck color={colors.blue} size={22} />
         </View>
         <View>
-          <Text style={styles.title}>Secure Image Vault</Text>
-          <Text style={styles.subtitle}>Protect. Embed. Share. Recover.</Text>
+          <Text style={styles.title}>{title}</Text>
+          <Text style={styles.subtitle}>{subtitle}</Text>
         </View>
       </View>
 

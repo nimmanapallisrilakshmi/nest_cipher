@@ -3,12 +3,12 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
   TextInput,
   Image,
   Alert,
   Platform,
+  useWindowDimensions,
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import {
@@ -230,277 +230,290 @@ export const ProtectFileScreen: React.FC = () => {
     setSuccessInfo(null);
   };
 
+  const { width } = useWindowDimensions();
+  const isWide = width >= 720;
+
   return (
     <View style={styles.container}>
       <Header />
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <Card>
-          <Text style={typography.eyebrow}>GUIDED WORKFLOW</Text>
-          <Text style={styles.title}>Protect a File</Text>
-          <Text style={styles.subtitle}>
-            Configure security parameters and hide your file in a carrier medium.
-          </Text>
-
-          {/* 1. Protection Mode */}
-          <View style={styles.section}>
-            <Text style={styles.sectionLabel}>PROTECTION MODE</Text>
-            <View style={styles.row}>
-              <TouchableOpacity
-                activeOpacity={0.8}
-                style={[
-                  styles.modeButton,
-                  protectionMode === 'basic' && styles.modeButtonActive,
-                ]}
-                onPress={() => setProtectionMode('basic')}
-              >
-                <View style={styles.modeIconCircle}>
-                  <Shield size={18} color={colors.blue} />
-                </View>
-                <View style={styles.modeTextCol}>
-                  <Text style={styles.modeTitle}>Basic</Text>
-                  <Text style={styles.modeSub}>Passphrase only (AES-256-GCM)</Text>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                activeOpacity={0.8}
-                style={[
-                  styles.modeButton,
-                  protectionMode === 'advanced' && styles.modeButtonActive,
-                ]}
-                onPress={() => setProtectionMode('advanced')}
-              >
-                <View style={styles.modeIconCircle}>
-                  <KeyRound size={18} color={colors.blue} />
-                </View>
-                <View style={styles.modeTextCol}>
-                  <Text style={styles.modeTitle}>Advanced</Text>
-                  <Text style={styles.modeSub}>Passphrase + Security Key</Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          {/* 2. File to Protect */}
-          <View style={styles.section}>
-            <Text style={styles.sectionLabel}>FILE TO PROTECT</Text>
-            <DropZone selectedFile={selectedFile} onFileSelected={setSelectedFile} />
-          </View>
-
-          {/* 3. Carrier Type */}
-          <View style={styles.section}>
-            <Text style={styles.sectionLabel}>CARRIER TYPE</Text>
-            <View style={styles.row}>
-              <TouchableOpacity
-                activeOpacity={0.8}
-                style={[
-                  styles.carrierTypeButton,
-                  carrierType === 'image' && styles.carrierTypeButtonActive,
-                ]}
-                onPress={() => setCarrierType('image')}
-              >
-                <ImageIcon size={18} color={colors.blue} />
-                <View>
-                  <Text style={styles.carrierTypeTitle}>Image Carrier</Text>
-                  <Text style={styles.carrierTypeSub}>PNG / JPG · LSB Embedding</Text>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                activeOpacity={0.8}
-                style={[
-                  styles.carrierTypeButton,
-                  carrierType === 'video' && styles.carrierTypeButtonActive,
-                ]}
-                onPress={() => setCarrierType('video')}
-              >
-                <Video size={18} color={colors.blue} />
-                <View>
-                  <Text style={styles.carrierTypeTitle}>Video Carrier</Text>
-                  <Text style={styles.carrierTypeSub}>MP4 / WebM · Beta</Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          {/* 4. Carrier Image upload and camera option */}
-          <View style={styles.section}>
-            <View style={styles.labelRow}>
-              <Text style={styles.sectionLabel}>CARRIER IMAGE SELECTION</Text>
-              <Text style={styles.capacityBadge}>
-                {activeCarrier.capacityMb} MB capacity
-              </Text>
-            </View>
-
-            <View style={styles.actionButtonsRow}>
-              <Button
-                title="Upload image"
-                variant="secondary"
-                icon={<Upload size={14} color={colors.ink} />}
-                onPress={handlePickCustomImage}
-                style={styles.smallActionBtn}
-                textStyle={styles.smallActionText}
-              />
-              <Button
-                title="Camera capture"
-                variant="secondary"
-                icon={<Camera size={14} color={colors.ink} />}
-                onPress={handleCameraCapture}
-                style={styles.smallActionBtn}
-                textStyle={styles.smallActionText}
-              />
-            </View>
-
-            {/* Active Carrier Preview */}
-            <View style={styles.activeCarrierCard}>
-              <Image
-                source={{ uri: activeCarrier.imageUrl }}
-                style={styles.carrierThumb}
-                resizeMode="cover"
-              />
-              <View style={styles.carrierDetails}>
-                <Text style={styles.carrierName} numberOfLines={1}>
-                  {activeCarrier.name}
+      <View style={styles.contentWrapper}>
+        <Card style={styles.card}>
+          <View style={[styles.mainLayout, isWide ? styles.twoColLayout : styles.singleColLayout]}>
+            {/* Left Column (or Top in mobile) */}
+            <View style={[styles.column, isWide && styles.colLeft]}>
+              <View style={styles.headerBlock}>
+                <Text style={styles.eyebrowText}>GUIDED WORKFLOW</Text>
+                <Text style={styles.title}>Protect a File</Text>
+                <Text style={styles.subtitle}>
+                  Configure security parameters and hide your file in a carrier medium.
                 </Text>
-                <Text style={styles.carrierSubText}>
-                  {customCarrier ? 'Custom upload' : 'Preset image'} · {activeCarrier.capacityMb} MB capacity
-                </Text>
-                {!isCapacitySufficient && (
-                  <View style={styles.alertRow}>
-                    <AlertCircle size={12} color={colors.error} />
-                    <Text style={styles.alertText}>
-                      File size exceeds carrier capacity.
-                    </Text>
-                  </View>
-                )}
               </View>
+
+              {/* 1. Protection Mode */}
+              <View style={styles.section}>
+                <Text style={styles.sectionLabel}>PROTECTION MODE</Text>
+                <View style={styles.row}>
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    style={[
+                      styles.modeButton,
+                      protectionMode === 'basic' && styles.modeButtonActive,
+                    ]}
+                    onPress={() => setProtectionMode('basic')}
+                  >
+                    <View style={styles.modeIconCircle}>
+                      <Shield size={15} color={colors.blue} />
+                    </View>
+                    <View style={styles.modeTextCol}>
+                      <Text style={styles.modeTitle}>Basic</Text>
+                      <Text style={styles.modeSub}>Passphrase only (AES-256)</Text>
+                    </View>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    style={[
+                      styles.modeButton,
+                      protectionMode === 'advanced' && styles.modeButtonActive,
+                    ]}
+                    onPress={() => setProtectionMode('advanced')}
+                  >
+                    <View style={styles.modeIconCircle}>
+                      <KeyRound size={15} color={colors.blue} />
+                    </View>
+                    <View style={styles.modeTextCol}>
+                      <Text style={styles.modeTitle}>Advanced</Text>
+                      <Text style={styles.modeSub}>Passphrase + Key</Text>
+                    </View>
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              {/* 2. File to Protect */}
+              <View style={styles.section}>
+                <Text style={styles.sectionLabel}>FILE TO PROTECT</Text>
+                <DropZone compact selectedFile={selectedFile} onFileSelected={setSelectedFile} />
+              </View>
+
+              {/* 3. Passphrase and Confirm Passphrase */}
+              <View style={styles.section}>
+                <View style={styles.passphraseGrid}>
+                  <View style={styles.passphraseCol}>
+                    <View style={styles.labelRow}>
+                      <Text style={styles.sectionLabel}>PASSPHRASE</Text>
+                      <Text style={[styles.strengthLabel, { color: strength.color }]}>
+                        {strength.label}
+                      </Text>
+                    </View>
+                    <View style={styles.inputWrapper}>
+                      <TextInput
+                        style={styles.textInput}
+                        placeholder="Passphrase..."
+                        placeholderTextColor={colors.muted}
+                        secureTextEntry={!showPassphrase}
+                        value={passphrase}
+                        onChangeText={setPassphrase}
+                        autoCapitalize="none"
+                      />
+                      <TouchableOpacity
+                        onPress={() => setShowPassphrase(!showPassphrase)}
+                        style={styles.eyeBtn}
+                      >
+                        {showPassphrase ? (
+                          <EyeOff size={15} color={colors.muted} />
+                        ) : (
+                          <Eye size={15} color={colors.muted} />
+                        )}
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+
+                  <View style={styles.passphraseCol}>
+                    <View style={styles.labelRow}>
+                      <Text style={styles.sectionLabel}>CONFIRM</Text>
+                      {confirmPassphrase.length > 0 && (
+                        <Text
+                          style={[
+                            styles.strengthLabel,
+                            { color: passphrasesMatch ? colors.success : colors.error },
+                          ]}
+                        >
+                          {passphrasesMatch ? '✓ Match' : '✗ No match'}
+                        </Text>
+                      )}
+                    </View>
+                    <View style={styles.inputWrapper}>
+                      <TextInput
+                        style={styles.textInput}
+                        placeholder="Confirm..."
+                        placeholderTextColor={colors.muted}
+                        secureTextEntry={!showConfirmPassphrase}
+                        value={confirmPassphrase}
+                        onChangeText={setConfirmPassphrase}
+                        autoCapitalize="none"
+                      />
+                      <TouchableOpacity
+                        onPress={() => setShowConfirmPassphrase(!showConfirmPassphrase)}
+                        style={styles.eyeBtn}
+                      >
+                        {showConfirmPassphrase ? (
+                          <EyeOff size={15} color={colors.muted} />
+                        ) : (
+                          <Eye size={15} color={colors.muted} />
+                        )}
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                </View>
+              </View>
+
+              {/* Processing Banner */}
+              {isProcessing && (
+                <View style={styles.processingBanner}>
+                  <Text style={styles.processingTitle}>Encrypting & Embedding...</Text>
+                  <Text style={styles.processingStep}>{processStep}</Text>
+                </View>
+              )}
+
+              {/* Success Card */}
+              {successInfo && (
+                <View style={styles.successCard}>
+                  <View style={styles.successHeader}>
+                    <CheckCircle2 size={16} color={colors.success} />
+                    <Text style={styles.successTitle}>Protected Successfully!</Text>
+                  </View>
+                  <Text style={styles.successMeta}>
+                    {successInfo.fileName} → {successInfo.carrierName}
+                  </Text>
+                  <TouchableOpacity onPress={handleReset} style={styles.resetBtn}>
+                    <RotateCcw size={12} color={colors.ink} />
+                    <Text style={styles.resetText}>Protect another</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+
+              {/* Protect File Button */}
+              <Button
+                title={isProcessing ? 'Processing...' : 'Protect File'}
+                loading={isProcessing}
+                disabled={isProcessing}
+                icon={<Lock size={15} color={colors.white} />}
+                onPress={handleProtectFile}
+                style={styles.submitBtn}
+                textStyle={styles.submitBtnText}
+              />
             </View>
 
-            <Text style={styles.presetHeading}>Or choose a preset carrier:</Text>
-            <View style={styles.presetGrid}>
-              {CARRIER_IMAGES.map((item) => (
-                <View key={item.id} style={styles.presetCol}>
-                  <CarrierCard
-                    carrier={item}
-                    isSelected={!customCarrier && selectedCarrier.id === item.id}
-                    onSelect={(c) => {
-                      setCustomCarrier(null);
-                      setSelectedCarrier(c);
-                    }}
+            {/* Right Column (or Bottom in mobile) */}
+            <View style={[styles.column, isWide && styles.colRight]}>
+              {/* Carrier Type */}
+              <View style={styles.section}>
+                <Text style={styles.sectionLabel}>CARRIER TYPE</Text>
+                <View style={styles.row}>
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    style={[
+                      styles.carrierTypeButton,
+                      carrierType === 'image' && styles.carrierTypeButtonActive,
+                    ]}
+                    onPress={() => setCarrierType('image')}
+                  >
+                    <ImageIcon size={15} color={colors.blue} />
+                    <View>
+                      <Text style={styles.carrierTypeTitle}>Image Carrier</Text>
+                      <Text style={styles.carrierTypeSub}>PNG / JPG · LSB</Text>
+                    </View>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    style={[
+                      styles.carrierTypeButton,
+                      carrierType === 'video' && styles.carrierTypeButtonActive,
+                    ]}
+                    onPress={() => setCarrierType('video')}
+                  >
+                    <Video size={15} color={colors.blue} />
+                    <View>
+                      <Text style={styles.carrierTypeTitle}>Video Carrier</Text>
+                      <Text style={styles.carrierTypeSub}>MP4 / WebM · Beta</Text>
+                    </View>
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              {/* Carrier Image selection */}
+              <View style={styles.section}>
+                <View style={styles.labelRow}>
+                  <Text style={styles.sectionLabel}>CARRIER SELECTION</Text>
+                  <Text style={styles.capacityBadge}>
+                    {activeCarrier.capacityMb} MB cap
+                  </Text>
+                </View>
+
+                <View style={styles.actionButtonsRow}>
+                  <Button
+                    title="Upload image"
+                    variant="secondary"
+                    icon={<Upload size={12} color={colors.ink} />}
+                    onPress={handlePickCustomImage}
+                    style={styles.smallActionBtn}
+                    textStyle={styles.smallActionText}
+                  />
+                  <Button
+                    title="Camera capture"
+                    variant="secondary"
+                    icon={<Camera size={12} color={colors.ink} />}
+                    onPress={handleCameraCapture}
+                    style={styles.smallActionBtn}
+                    textStyle={styles.smallActionText}
                   />
                 </View>
-              ))}
-            </View>
-          </View>
 
-          {/* 5. Passphrase and Confirm Passphrase */}
-          <View style={styles.section}>
-            <View style={styles.labelRow}>
-              <Text style={styles.sectionLabel}>PASSPHRASE</Text>
-              <Text style={[styles.strengthLabel, { color: strength.color }]}>
-                {strength.label}
-              </Text>
-            </View>
-            <View style={styles.inputWrapper}>
-              <TextInput
-                style={styles.textInput}
-                placeholder="Enter passphrase..."
-                placeholderTextColor={colors.muted}
-                secureTextEntry={!showPassphrase}
-                value={passphrase}
-                onChangeText={setPassphrase}
-                autoCapitalize="none"
-              />
-              <TouchableOpacity
-                onPress={() => setShowPassphrase(!showPassphrase)}
-                style={styles.eyeBtn}
-              >
-                {showPassphrase ? (
-                  <EyeOff size={18} color={colors.muted} />
-                ) : (
-                  <Eye size={18} color={colors.muted} />
-                )}
-              </TouchableOpacity>
-            </View>
+                {/* Active Carrier Preview */}
+                <View style={styles.activeCarrierCard}>
+                  <Image
+                    source={{ uri: activeCarrier.imageUrl }}
+                    style={styles.carrierThumb}
+                    resizeMode="cover"
+                  />
+                  <View style={styles.carrierDetails}>
+                    <Text style={styles.carrierName} numberOfLines={1}>
+                      {activeCarrier.name}
+                    </Text>
+                    <Text style={styles.carrierSubText}>
+                      {customCarrier ? 'Custom' : 'Preset'} · {activeCarrier.capacityMb} MB capacity
+                    </Text>
+                    {!isCapacitySufficient && (
+                      <View style={styles.alertRow}>
+                        <AlertCircle size={10} color={colors.error} />
+                        <Text style={styles.alertText}>Exceeds capacity</Text>
+                      </View>
+                    )}
+                  </View>
+                </View>
 
-            <View style={[styles.labelRow, { marginTop: spacing.sm }]}>
-              <Text style={styles.sectionLabel}>CONFIRM PASSPHRASE</Text>
-              {confirmPassphrase.length > 0 && (
-                <Text
-                  style={[
-                    styles.strengthLabel,
-                    { color: passphrasesMatch ? colors.success : colors.error },
-                  ]}
-                >
-                  {passphrasesMatch ? 'Match' : 'No match'}
-                </Text>
-              )}
-            </View>
-            <View style={styles.inputWrapper}>
-              <TextInput
-                style={styles.textInput}
-                placeholder="Re-enter passphrase..."
-                placeholderTextColor={colors.muted}
-                secureTextEntry={!showConfirmPassphrase}
-                value={confirmPassphrase}
-                onChangeText={setConfirmPassphrase}
-                autoCapitalize="none"
-              />
-              <TouchableOpacity
-                onPress={() => setShowConfirmPassphrase(!showConfirmPassphrase)}
-                style={styles.eyeBtn}
-              >
-                {showConfirmPassphrase ? (
-                  <EyeOff size={18} color={colors.muted} />
-                ) : (
-                  <Eye size={18} color={colors.muted} />
-                )}
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          {/* Processing Banner */}
-          {isProcessing && (
-            <View style={styles.processingBanner}>
-              <Text style={styles.processingTitle}>Encrypting & Embedding...</Text>
-              <Text style={styles.processingStep}>{processStep}</Text>
-            </View>
-          )}
-
-          {/* Success Card */}
-          {successInfo && (
-            <View style={styles.successCard}>
-              <View style={styles.successHeader}>
-                <CheckCircle2 size={20} color={colors.success} />
-                <Text style={styles.successTitle}>File Protected Successfully!</Text>
-              </View>
-              <Text style={styles.successMeta}>
-                File: {successInfo.fileName} · Carrier: {successInfo.carrierName} · Mode: {successInfo.mode}
-              </Text>
-              <View style={styles.successActions}>
-                <Button
-                  title="Protect another file"
-                  variant="secondary"
-                  icon={<RotateCcw size={14} color={colors.ink} />}
-                  onPress={handleReset}
-                  style={styles.smallActionBtn}
-                  textStyle={styles.smallActionText}
-                />
+                <Text style={styles.presetHeading}>Preset carriers:</Text>
+                <View style={styles.presetGrid}>
+                  {CARRIER_IMAGES.map((item) => (
+                    <View key={item.id} style={styles.presetCol}>
+                      <CarrierCard
+                        compact
+                        carrier={item}
+                        isSelected={!customCarrier && selectedCarrier.id === item.id}
+                        onSelect={(c) => {
+                          setCustomCarrier(null);
+                          setSelectedCarrier(c);
+                        }}
+                      />
+                    </View>
+                  ))}
+                </View>
               </View>
             </View>
-          )}
-
-          {/* 6. Protect File Button */}
-          <Button
-            title={isProcessing ? 'Processing...' : 'Protect File'}
-            loading={isProcessing}
-            disabled={isProcessing}
-            icon={<Lock size={16} color={colors.white} />}
-            onPress={handleProtectFile}
-            style={styles.submitBtn}
-          />
+          </View>
         </Card>
-      </ScrollView>
+      </View>
     </View>
   );
 };
@@ -510,61 +523,100 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
-  scrollContent: {
-    padding: spacing.md,
-    maxWidth: 900,
-    alignSelf: 'center',
-    width: '100%',
+  contentWrapper: {
+    flex: 1,
+    padding: 8,
+    justifyContent: 'center',
+  },
+  card: {
+    flex: 1,
+    maxHeight: '100%',
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    overflow: 'hidden',
+    justifyContent: 'space-between',
+  },
+  mainLayout: {
+    flex: 1,
+  },
+  twoColLayout: {
+    flexDirection: 'row',
+    gap: 14,
+  },
+  singleColLayout: {
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+  },
+  column: {
+    flex: 1,
+    justifyContent: 'space-between',
+  },
+  colLeft: {
+    flex: 1.15,
+  },
+  colRight: {
+    flex: 1,
+  },
+  headerBlock: {
+    marginBottom: 2,
+  },
+  eyebrowText: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: colors.red,
+    letterSpacing: 1.2,
   },
   title: {
-    fontSize: 22,
+    fontSize: 18,
     fontWeight: '700',
     color: colors.ink,
-    marginTop: 4,
+    marginTop: 1,
   },
   subtitle: {
-    fontSize: 13,
+    fontSize: 11,
     color: colors.muted,
-    marginBottom: spacing.md,
+    marginTop: 1,
   },
   section: {
-    marginTop: spacing.md,
+    marginTop: 4,
   },
   sectionLabel: {
-    fontSize: 11,
+    fontSize: 9.5,
     fontWeight: '700',
     color: colors.muted,
-    letterSpacing: 1,
-    marginBottom: 6,
+    letterSpacing: 0.8,
+    marginBottom: 3,
   },
   labelRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginBottom: 2,
   },
   row: {
     flexDirection: 'row',
-    gap: spacing.sm,
+    gap: 6,
   },
   modeButton: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
+    gap: 6,
     backgroundColor: colors.white,
-    borderWidth: 1.5,
+    borderWidth: 1.2,
     borderColor: colors.line,
-    borderRadius: spacing.borderRadiusMd,
-    padding: spacing.sm + 2,
+    borderRadius: 7,
+    paddingVertical: 5,
+    paddingHorizontal: 8,
   },
   modeButtonActive: {
     borderColor: colors.blue,
     backgroundColor: '#eef6f9',
   },
   modeIconCircle: {
-    width: 34,
-    height: 34,
-    borderRadius: 8,
+    width: 26,
+    height: 26,
+    borderRadius: 6,
     backgroundColor: '#eaf3f6',
     alignItems: 'center',
     justifyContent: 'center',
@@ -573,114 +625,119 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   modeTitle: {
-    fontSize: 13,
+    fontSize: 11.5,
     fontWeight: '700',
     color: colors.ink,
   },
   modeSub: {
-    fontSize: 11,
+    fontSize: 9.5,
     color: colors.muted,
-    marginTop: 1,
   },
   carrierTypeButton: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
+    gap: 6,
     backgroundColor: colors.white,
-    borderWidth: 1.5,
+    borderWidth: 1.2,
     borderColor: colors.line,
-    borderRadius: spacing.borderRadiusMd,
-    padding: spacing.sm + 2,
+    borderRadius: 7,
+    paddingVertical: 5,
+    paddingHorizontal: 8,
   },
   carrierTypeButtonActive: {
     borderColor: colors.blue,
     backgroundColor: '#eef6f9',
   },
   carrierTypeTitle: {
-    fontSize: 13,
+    fontSize: 11.5,
     fontWeight: '700',
     color: colors.ink,
   },
   carrierTypeSub: {
-    fontSize: 11,
+    fontSize: 9.5,
     color: colors.muted,
-    marginTop: 1,
   },
   capacityBadge: {
-    fontSize: 12,
+    fontSize: 10,
     fontWeight: '600',
     color: colors.blue,
   },
   actionButtonsRow: {
     flexDirection: 'row',
-    gap: spacing.sm,
-    marginBottom: spacing.sm,
+    gap: 6,
+    marginBottom: 4,
   },
   smallActionBtn: {
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    borderRadius: 6,
   },
   smallActionText: {
-    fontSize: 12,
+    fontSize: 10.5,
   },
   activeCarrierCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
-    padding: spacing.sm,
-    borderRadius: spacing.borderRadiusMd,
+    gap: 8,
+    padding: 5,
+    borderRadius: 7,
     backgroundColor: '#f5f9f9',
     borderWidth: 1,
     borderColor: colors.line,
-    marginBottom: spacing.sm,
+    marginBottom: 4,
   },
   carrierThumb: {
-    width: 52,
-    height: 52,
-    borderRadius: 8,
+    width: 32,
+    height: 32,
+    borderRadius: 6,
   },
   carrierDetails: {
     flex: 1,
   },
   carrierName: {
-    fontSize: 13,
+    fontSize: 11.5,
     fontWeight: '700',
     color: colors.ink,
   },
   carrierSubText: {
-    fontSize: 11,
+    fontSize: 9.5,
     color: colors.muted,
-    marginTop: 2,
   },
   alertRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    marginTop: 4,
+    gap: 3,
+    marginTop: 1,
   },
   alertText: {
-    fontSize: 11,
+    fontSize: 9.5,
     color: colors.error,
     fontWeight: '600',
   },
   presetHeading: {
-    fontSize: 12,
+    fontSize: 10,
     fontWeight: '600',
     color: colors.ink,
-    marginTop: 4,
-    marginBottom: 6,
+    marginBottom: 3,
   },
   presetGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: spacing.sm,
+    gap: 4,
   },
   presetCol: {
-    width: '48%',
+    width: '48.5%',
+  },
+  passphraseGrid: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  passphraseCol: {
+    flex: 1,
   },
   strengthLabel: {
-    fontSize: 11,
+    fontSize: 9.5,
     fontWeight: '600',
   },
   inputWrapper: {
@@ -689,41 +746,41 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.inputBorder,
     backgroundColor: colors.white,
-    borderRadius: spacing.borderRadiusMd,
-    paddingHorizontal: 12,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    height: 32,
   },
   textInput: {
     flex: 1,
-    paddingVertical: 10,
-    fontSize: 14,
+    paddingVertical: 3,
+    fontSize: 12,
     color: colors.ink,
   },
   eyeBtn: {
-    padding: 6,
+    padding: 4,
   },
   processingBanner: {
-    marginTop: spacing.md,
-    padding: spacing.md,
-    borderRadius: spacing.borderRadiusMd,
+    marginTop: 4,
+    padding: 6,
+    borderRadius: 6,
     backgroundColor: '#eaf3f6',
     borderWidth: 1,
     borderColor: '#cbdfe7',
     alignItems: 'center',
   },
   processingTitle: {
-    fontSize: 13,
+    fontSize: 11.5,
     fontWeight: '700',
     color: colors.ink,
   },
   processingStep: {
-    fontSize: 11,
+    fontSize: 9.5,
     color: colors.muted,
-    marginTop: 2,
   },
   successCard: {
-    marginTop: spacing.md,
-    padding: spacing.md,
-    borderRadius: spacing.borderRadiusMd,
+    marginTop: 4,
+    padding: 6,
+    borderRadius: 6,
     backgroundColor: colors.successBg,
     borderWidth: 1,
     borderColor: '#b4ded7',
@@ -731,23 +788,35 @@ const styles = StyleSheet.create({
   successHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.xs + 2,
+    gap: 4,
   },
   successTitle: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '700',
     color: colors.success,
   },
   successMeta: {
-    fontSize: 12,
+    fontSize: 10.5,
     color: colors.success,
+    marginTop: 2,
+  },
+  resetBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     marginTop: 4,
   },
-  successActions: {
-    flexDirection: 'row',
-    marginTop: spacing.sm,
+  resetText: {
+    fontSize: 10.5,
+    color: colors.ink,
+    fontWeight: '600',
   },
   submitBtn: {
-    marginTop: spacing.lg,
+    marginTop: 6,
+    paddingVertical: 7,
+    borderRadius: 7,
+  },
+  submitBtnText: {
+    fontSize: 13,
   },
 });

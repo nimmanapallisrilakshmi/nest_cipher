@@ -9,7 +9,6 @@ export type MainTabParamList = {
   ScanRecover: undefined;
   SecurityKeys: undefined;
   Activity: undefined;
-  ProtectionLayers: undefined;
 };
 
 export type RootStackParamList = {

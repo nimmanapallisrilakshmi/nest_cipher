@@ -7,9 +7,46 @@ import { Toast } from './src/components/common';
 
 export default function App() {
   if (Platform.OS === 'web') {
+    const initialHash = typeof window !== 'undefined' ? window.location.hash : '';
+    const iframeRef = React.useRef<HTMLIFrameElement>(null);
+
+    React.useEffect(() => {
+      const handleHashChange = () => {
+        if (iframeRef.current && iframeRef.current.contentWindow) {
+          try {
+            if (iframeRef.current.contentWindow.location.hash !== window.location.hash) {
+              iframeRef.current.contentWindow.location.hash = window.location.hash;
+            }
+            iframeRef.current.contentWindow.postMessage({
+              type: 'PARENT_HASH_CHANGE',
+              hash: window.location.hash
+            }, '*');
+          } catch {}
+        }
+      };
+
+      const handleMessage = (e: MessageEvent) => {
+        if (e.data && e.data.type === 'VAULT_HASH_CHANGE' && typeof e.data.hash === 'string') {
+          if (window.location.hash !== e.data.hash) {
+            window.location.hash = e.data.hash;
+          }
+        }
+      };
+
+      window.addEventListener('hashchange', handleHashChange);
+      window.addEventListener('message', handleMessage);
+      return () => {
+        window.removeEventListener('hashchange', handleHashChange);
+        window.removeEventListener('message', handleMessage);
+      };
+    }, []);
+
+    const [cacheKey] = React.useState(() => Date.now());
+
     return (
       <iframe
-        src="/vault.html"
+        ref={iframeRef as any}
+        src={`/vault.html?_t=${cacheKey}${initialHash}`}
         style={{
           width: '100vw',
           height: '100vh',
