@@ -32,3 +32,34 @@ export const CARRIER_IMAGES: CarrierImage[] = [
     description: 'Quiet bamboo-lined woodland pathway.',
   },
 ];
+
+export const CARRIER_VIDEOS: CarrierImage[] = [
+  {
+    id: 'v1',
+    name: 'Ocean Waves (MP4)',
+    capacityMb: 100,
+    imageUrl: 'https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=400',
+    description: 'Ocean waves rolling onto the sand (MP4 container).',
+  },
+  {
+    id: 'v2',
+    name: 'Urban Drone (MP4)',
+    capacityMb: 80,
+    imageUrl: 'https://images.pexels.com/photos/374870/pexels-photo-374870.jpeg?auto=compress&cs=tinysrgb&w=400',
+    description: 'Drone view of city skyline at twilight (MP4 container).',
+  },
+  {
+    id: 'v3',
+    name: 'Forest River (MP4)',
+    capacityMb: 60,
+    imageUrl: 'https://images.pexels.com/photos/3225517/pexels-photo-3225517.jpeg?auto=compress&cs=tinysrgb&w=400',
+    description: 'Gentle stream running through green mossy forest (MP4 container).',
+  },
+  {
+    id: 'v4',
+    name: 'Aurora Loop (WebM)',
+    capacityMb: 45,
+    imageUrl: 'https://images.pexels.com/photos/1938348/pexels-photo-1938348.jpeg?auto=compress&cs=tinysrgb&w=400',
+    description: 'Vibrant green northern lights dancing in night sky (WebM container).',
+  },
+];

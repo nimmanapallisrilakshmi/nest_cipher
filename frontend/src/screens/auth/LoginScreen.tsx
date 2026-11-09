@@ -42,10 +42,10 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
     if (!validE || !validP) return;
 
     try {
-      await login(email);
-      showToast('Signed in to the demonstration workspace.');
-    } catch {
-      showToast('Authentication failed.');
+      await login(email, password);
+      showToast('Signed in successfully.');
+    } catch (err: any) {
+      showToast(err?.message || 'Authentication failed.');
     }
   };
 

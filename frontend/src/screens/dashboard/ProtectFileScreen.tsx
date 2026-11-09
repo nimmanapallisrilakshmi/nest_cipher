@@ -32,7 +32,8 @@ import { Card, Button, Header } from '../../components/common';
 import { DropZone } from '../../components/vault/DropZone';
 import { CarrierCard } from '../../components/vault/CarrierCard';
 import { useVaultStore } from '../../store/useVaultStore';
-import { CARRIER_IMAGES } from '../../utils/constants';
+import { vaultService } from '../../services/vaultService';
+import { CARRIER_IMAGES, CARRIER_VIDEOS } from '../../utils/constants';
 import { formatFileSize } from '../../utils/formatters';
 import { CarrierImage } from '../../types';
 
@@ -62,40 +63,70 @@ export const ProtectFileScreen: React.FC = () => {
     carrierName: string;
     mode: string;
     date: string;
+    macValue?: string;
+    resultAssetId?: string;
   } | null>(null);
 
   // Active Carrier (either custom or preset)
   const activeCarrier = customCarrier || selectedCarrier;
 
-  // Custom Image Upload
+  const handleSelectCarrierType = (type: 'image' | 'video') => {
+    setCarrierType(type);
+    setCustomCarrier(null);
+    if (type === 'image') {
+      setSelectedCarrier(CARRIER_IMAGES[0]);
+      showToast('Image Carrier selected (PNG, JPG, WEBP).');
+    } else {
+      setSelectedCarrier(CARRIER_VIDEOS[0]);
+      showToast('Video Carrier selected (MP4, WebM, MOV).');
+    }
+  };
+
+  // Custom Carrier Upload (enforcing image vs video)
   const handlePickCustomImage = async () => {
     try {
       const res = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: carrierType === 'image'
+          ? ImagePicker.MediaTypeOptions.Images
+          : ImagePicker.MediaTypeOptions.Videos,
         allowsEditing: false,
         quality: 1,
       });
 
       if (!res.canceled && res.assets && res.assets.length > 0) {
         const asset = res.assets[0];
+        const isVid = (asset.type === 'video') || /\.(mp4|webm|mov|mkv|avi)$/i.test(asset.fileName || '');
+        if (carrierType === 'image' && isVid) {
+          showToast('Invalid file: Only images can be chosen for Image Carrier.');
+          return;
+        }
+        if (carrierType === 'video' && !isVid) {
+          showToast('Invalid file: Only videos can be chosen for Video Carrier.');
+          return;
+        }
+
         const newCarrier: CarrierImage = {
           id: 'custom-' + Date.now(),
-          name: asset.fileName || 'Custom carrier image',
-          capacityMb: 25,
+          name: asset.fileName || (carrierType === 'image' ? 'Custom image carrier' : 'Custom video carrier'),
+          capacityMb: carrierType === 'image' ? 25 : 80,
           imageUrl: asset.uri,
-          description: 'User uploaded carrier image',
+          description: carrierType === 'image' ? 'User uploaded image carrier' : 'User uploaded video carrier',
         };
         setCustomCarrier(newCarrier);
         setSelectedCarrier(newCarrier);
-        showToast('Custom carrier image uploaded.');
+        showToast(carrierType === 'image' ? 'Custom image carrier uploaded.' : 'Custom video carrier uploaded.');
       }
     } catch {
-      showToast('Image selection cancelled or unavailable.');
+      showToast('Carrier selection cancelled or unavailable.');
     }
   };
 
   // Camera Option
   const handleCameraCapture = async () => {
+    if (carrierType !== 'image') {
+      showToast('Camera capture is only supported for Image Carrier.');
+      return;
+    }
     try {
       const permission = await ImagePicker.requestCameraPermissionsAsync();
       if (!permission.granted) {
@@ -171,52 +202,37 @@ export const ProtectFileScreen: React.FC = () => {
     }
 
     setIsProcessing(true);
-    setProcessStep('Deriving PBKDF2 encryption key...');
+    setProcessStep('Uploading carrier image to vault...');
 
     try {
-      await new Promise((r) => setTimeout(r, 400));
-      setProcessStep('Encrypting file payload with AES-256-GCM...');
-      await new Promise((r) => setTimeout(r, 400));
-      setProcessStep('Embedding encrypted stream into carrier image (LSB)...');
-      await new Promise((r) => setTimeout(r, 400));
+      // 1. Upload carrier image
+      const carrierAsset = await vaultService.uploadAsset(activeCarrier.imageUrl, 'image');
 
-      const recordPayload = {
-        file_name: selectedFile.name,
-        file_size: formatFileSize(selectedFile.size),
-        carrier_image: activeCarrier.name,
-        protection_date: new Date().toISOString(),
-        status: 'Protected & Embedded',
-        security_key_used: protectionMode === 'advanced',
-        action_type: 'protect' as const,
-        protection_mode: protectionMode,
-        carrier_type: carrierType,
-        algorithm: 'AES-256-GCM',
-      };
+      // 2. Upload file payload
+      setProcessStep('Uploading secret file payload...');
+      const fileAsset = await vaultService.uploadAsset(selectedFile, 'file');
 
-      // 1. Post to Express Backend on Port 5000
-      try {
-        await fetch('http://localhost:5000/api/vault/records', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(recordPayload),
-        });
-      } catch (backendErr) {
-        console.warn('Backend API note:', backendErr);
-      }
-
-      // 2. Save locally into vault store
-      await addRecord(recordPayload);
+      // 3. Protect file (AES-256-GCM encryption + steganography embedding)
+      setProcessStep('Encrypting with AES-256-GCM & embedding payload...');
+      const protectRes = await vaultService.protect(
+        fileAsset.id,
+        carrierAsset.id,
+        passphrase,
+        protectionMode
+      );
 
       setSuccessInfo({
         fileName: selectedFile.name,
         carrierName: activeCarrier.name,
         mode: protectionMode.toUpperCase(),
         date: new Date().toLocaleTimeString(),
+        macValue: protectRes.mac_value,
+        resultAssetId: protectRes.result_asset_id,
       });
 
       showToast('File successfully protected and stored in vault!');
-    } catch {
-      showToast('Failed to protect file. Please try again.');
+    } catch (err: any) {
+      showToast(err?.message || 'Failed to protect file. Please try again.');
     } finally {
       setIsProcessing(false);
       setProcessStep('');
@@ -385,10 +401,26 @@ export const ProtectFileScreen: React.FC = () => {
                   <Text style={styles.successMeta}>
                     {successInfo.fileName} → {successInfo.carrierName}
                   </Text>
-                  <TouchableOpacity onPress={handleReset} style={styles.resetBtn}>
-                    <RotateCcw size={12} color={colors.ink} />
-                    <Text style={styles.resetText}>Protect another</Text>
-                  </TouchableOpacity>
+                  {successInfo.macValue ? (
+                    <Text style={{ fontSize: 11, color: colors.muted, marginVertical: 4 }}>
+                      MAC Checksum: {successInfo.macValue.substring(0, 16)}...
+                    </Text>
+                  ) : null}
+                  <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+                    {successInfo.resultAssetId ? (
+                      <TouchableOpacity
+                        onPress={() => vaultService.downloadAsset(successInfo.resultAssetId!, `protected_${successInfo.fileName}.png`)}
+                        style={[styles.resetBtn, { backgroundColor: colors.blue }]}
+                      >
+                        <Download size={12} color={colors.white} />
+                        <Text style={[styles.resetText, { color: colors.white }]}>Download protected image</Text>
+                      </TouchableOpacity>
+                    ) : null}
+                    <TouchableOpacity onPress={handleReset} style={styles.resetBtn}>
+                      <RotateCcw size={12} color={colors.ink} />
+                      <Text style={styles.resetText}>Protect another</Text>
+                    </TouchableOpacity>
+                  </View>
                 </View>
               )}
 
@@ -416,7 +448,7 @@ export const ProtectFileScreen: React.FC = () => {
                       styles.carrierTypeButton,
                       carrierType === 'image' && styles.carrierTypeButtonActive,
                     ]}
-                    onPress={() => setCarrierType('image')}
+                    onPress={() => handleSelectCarrierType('image')}
                   >
                     <ImageIcon size={15} color={colors.blue} />
                     <View>
@@ -431,7 +463,7 @@ export const ProtectFileScreen: React.FC = () => {
                       styles.carrierTypeButton,
                       carrierType === 'video' && styles.carrierTypeButtonActive,
                     ]}
-                    onPress={() => setCarrierType('video')}
+                    onPress={() => handleSelectCarrierType('video')}
                   >
                     <Video size={15} color={colors.blue} />
                     <View>
@@ -453,7 +485,7 @@ export const ProtectFileScreen: React.FC = () => {
 
                 <View style={styles.actionButtonsRow}>
                   <Button
-                    title="Upload image"
+                    title={carrierType === 'image' ? "Upload image" : "Upload video"}
                     variant="secondary"
                     icon={<Upload size={12} color={colors.ink} />}
                     onPress={handlePickCustomImage}
@@ -495,7 +527,7 @@ export const ProtectFileScreen: React.FC = () => {
 
                 <Text style={styles.presetHeading}>Preset carriers:</Text>
                 <View style={styles.presetGrid}>
-                  {CARRIER_IMAGES.map((item) => (
+                  {(carrierType === 'image' ? CARRIER_IMAGES : CARRIER_VIDEOS).map((item) => (
                     <View key={item.id} style={styles.presetCol}>
                       <CarrierCard
                         compact

@@ -52,10 +52,10 @@ export const SignupScreen: React.FC<Props> = ({ navigation }) => {
     if (!validName || !validE || !validP || !validC || !validT) return;
 
     try {
-      await signup(name, email);
-      showToast('Demo workspace created. No name, email, or password was saved.');
-    } catch {
-      showToast('Account creation failed.');
+      await signup(name, email, password);
+      showToast('Account created and signed in successfully!');
+    } catch (err: any) {
+      showToast(err?.message || 'Account creation failed.');
     }
   };
 

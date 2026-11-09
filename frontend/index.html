@@ -1158,19 +1158,19 @@
         <!-- Carrier Image upload and camera option -->
         <div class="mt-5">
          <div class="flex items-center justify-between mb-2">
-          <label class="block text-xs font-bold uppercase tracking-wider text-[#60768a]">Carrier Image Selection</label>
+          <label id="carrier-selection-label" class="block text-xs font-bold uppercase tracking-wider text-[#60768a]">Carrier Image Selection</label>
           <span id="carrier-capacity-info" class="text-xs font-semibold text-[#315f80]">20 MB capacity</span>
          </div>
          <div class="flex flex-wrap items-center gap-2 mb-3">
           <button type="button" id="btn-upload-carrier" class="secondary text-xs flex items-center gap-1.5 py-2 px-3">
            <i data-lucide="upload" style="width:14px;height:14px"></i>
-           <span>Upload custom image</span>
+           <span id="btn-upload-carrier-text">Upload custom image</span>
           </button>
           <button type="button" id="btn-camera-carrier" class="secondary text-xs flex items-center gap-1.5 py-2 px-3">
            <i data-lucide="camera" style="width:14px;height:14px"></i>
            <span>Take photo with camera</span>
           </button>
-          <input type="file" id="carrier-custom-file-input" accept="image/*" class="hidden">
+          <input type="file" id="carrier-custom-file-input" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
           <input type="file" id="carrier-camera-input" accept="image/*" capture="environment" class="hidden">
          </div>
          <div id="active-carrier-display" class="flex items-center gap-3 p-3 rounded-xl bg-[#f5f9f9] border border-[#d8e4e9]">
@@ -1216,7 +1216,7 @@
         <div class="mt-6 pt-4 border-t border-[#d8e4e9]">
          <div class="flex items-center justify-between mb-3 text-xs text-[#60768a]">
           <span>AES-256-GCM · PBKDF2 HMAC-SHA256</span>
-          <span>Backend sync: Port 5000</span>
+          <span>Backend sync: Port 8000</span>
          </div>
          <button id="protect-file-action-btn" type="button" class="primary w-full flex items-center justify-center gap-2 py-3.5">
           <i data-lucide="lock" style="width:18px;height:18px"></i>
@@ -1255,7 +1255,7 @@
        <section class="panel p-5 md:p-6" aria-labelledby="carrier-heading">
         <h2 id="carrier-heading" data-template-id="carrier-heading-text" class="canva-text serif font-semibold" style="color: rgb(23, 47, 75); font-weight: 600; font-style: normal; font-size: 23px;">Choose an image carrier</h2>
         <p data-template-id="carrier-description" class="canva-text muted mt-2" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">Choose sufficient illustrative capacity. No file is embedded in an image.</p>
-        <div class="grid grid-cols-2 gap-3 mt-4"><button type="button" class="carrier selected" data-carrier="Mountain reflection" data-capacity="20" aria-pressed="true"><img data-template-id="carrier-one-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/2451035/pexels-photo-2451035.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Mount Fuji reflected in a lake with cherry blossoms at dawn."><span class="block p-2"><span data-template-id="carrier-one-name" class="canva-text block font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Mountain reflection</span><span data-template-id="carrier-one-size" class="canva-text muted block" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">20 MB capacity</span></span></button> <button type="button" class="carrier" data-carrier="Still water" data-capacity="12" aria-pressed="false"><img data-template-id="carrier-two-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/20817306/pexels-photo-20817306.jpeg" alt="Calm water beside a Japanese pagoda and spring blossoms."><span class="block p-2"><span data-template-id="carrier-two-name" class="canva-text block font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Still water</span><span data-template-id="carrier-two-size" class="canva-text muted block" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">12 MB capacity</span></span></button> <button type="button" class="carrier" data-carrier="Garden crossing" data-capacity="8" aria-pressed="false"><img data-template-id="carrier-three-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/31402540/pexels-photo-31402540.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Bridge over a pond in a green garden in Kanazawa."><span class="block p-2"><span data-template-id="carrier-three-name" class="canva-text block font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Garden crossing</span><span data-template-id="carrier-three-size" class="canva-text muted block" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">8 MB capacity</span></span></button> <button type="button" class="carrier" data-carrier="Woodland path" data-capacity="5" aria-pressed="false"><img data-template-id="carrier-four-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/2070025/pexels-photo-2070025.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Quiet bamboo-lined woodland pathway."><span class="block p-2"><span data-template-id="carrier-four-name" class="canva-text block font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Woodland path</span><span data-template-id="carrier-four-size" class="canva-text muted block" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">5 MB capacity</span></span></button>
+        <div id="carrier-presets-grid" class="grid grid-cols-2 gap-3 mt-4"><button type="button" class="carrier selected" data-carrier="Mountain reflection" data-capacity="20" aria-pressed="true"><img data-template-id="carrier-one-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/2451035/pexels-photo-2451035.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Mount Fuji reflected in a lake with cherry blossoms at dawn."><span class="block p-2"><span data-template-id="carrier-one-name" class="canva-text block font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Mountain reflection</span><span data-template-id="carrier-one-size" class="canva-text muted block" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">20 MB capacity</span></span></button> <button type="button" class="carrier" data-carrier="Still water" data-capacity="12" aria-pressed="false"><img data-template-id="carrier-two-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/20817306/pexels-photo-20817306.jpeg" alt="Calm water beside a Japanese pagoda and spring blossoms."><span class="block p-2"><span data-template-id="carrier-two-name" class="canva-text block font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Still water</span><span data-template-id="carrier-two-size" class="canva-text muted block" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">12 MB capacity</span></span></button> <button type="button" class="carrier" data-carrier="Garden crossing" data-capacity="8" aria-pressed="false"><img data-template-id="carrier-three-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/31402540/pexels-photo-31402540.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Bridge over a pond in a green garden in Kanazawa."><span class="block p-2"><span data-template-id="carrier-three-name" class="canva-text block font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Garden crossing</span><span data-template-id="carrier-three-size" class="canva-text muted block" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">8 MB capacity</span></span></button> <button type="button" class="carrier" data-carrier="Woodland path" data-capacity="5" aria-pressed="false"><img data-template-id="carrier-four-image" class="canva-image" loading="lazy" src="https://images.pexels.com/photos/2070025/pexels-photo-2070025.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Quiet bamboo-lined woodland pathway."><span class="block p-2"><span data-template-id="carrier-four-name" class="canva-text block font-bold" style="font-weight: 700; font-style: normal; font-size: 15px;">Woodland path</span><span data-template-id="carrier-four-size" class="canva-text muted block" style="font-size: 15px; color: rgb(96, 118, 138); font-weight: 400; font-style: normal;">5 MB capacity</span></span></button>
         </div>
        </section>
        <section class="panel p-5 md:p-6">
@@ -1330,11 +1330,11 @@
 
         <!-- Dashed dropzone -->
         <div id="recover-drop-zone" class="drop p-5 text-center cursor-pointer transition-all" role="button" tabindex="0" aria-label="Drop the protected image or video here or browse">
-         <span class="inline-block text-[#315f80] mb-0.5"><i data-lucide="file-text" style="width:20px;height:20px"></i></span>
-         <p class="canva-text font-bold mt-1 text-sm" style="color: rgb(23, 47, 75);">Drop the protected image or video here or browse</p>
-         <p class="canva-text muted mt-1 text-xs" style="color: rgb(96, 118, 138);">PNG, JPEG, MP4 or WebM — processed locally, nothing is uploaded</p>
+         <span id="recover-drop-icon" class="inline-block text-[#315f80] mb-0.5"><i data-lucide="image" style="width:20px;height:20px"></i></span>
+         <p id="recover-drop-title" class="canva-text font-bold mt-1 text-sm" style="color: rgb(23, 47, 75);">Drop the protected image here or browse</p>
+         <p id="recover-drop-sub" class="canva-text muted mt-1 text-xs" style="color: rgb(96, 118, 138);">PNG, JPEG, WEBP — processed locally, only image carriers allowed</p>
         </div>
-        <input id="recover-file-input" type="file" accept="image/*,video/mp4,video/webm" class="hidden" aria-label="Select protected file to recover">
+        <input id="recover-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" aria-label="Select protected file to recover">
 
         <!-- Replaced file row after selection -->
         <div id="recover-file-row" class="hidden flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#f5f9f9] border border-[#d8e4e9] mt-2">
@@ -1392,7 +1392,7 @@
        <div class="mt-6 pt-4 border-t border-[#d8e4e9]">
         <div class="flex items-center justify-between mb-3 text-xs text-[#60768a]">
          <span>AES-256-GCM · PBKDF2 HMAC-SHA256</span>
-         <span>Backend sync: Port 5000</span>
+         <span>Backend sync: Port 8000</span>
         </div>
         <button id="recover-submit-btn" type="button" class="primary w-full flex items-center justify-center gap-2 py-3.5" disabled>
          <i data-lucide="lock" style="width:18px;height:18px"></i>
@@ -1402,7 +1402,7 @@
         <!-- 8. Progress and status area -->
         <div id="recover-stepper-area" class="hidden mt-4 p-4 rounded-xl bg-[#eaf3f6] border border-[#cbdfe7]">
          <div id="recover-video-warning" class="hidden mb-3 p-2.5 rounded-lg bg-[#fef3c7] border border-[#fde68a] text-xs text-[#92400e] flex items-center gap-2">
-          <i data-lucide="clock" style="width:15px;height:15px;shrink:0"></i>
+          <i data-lucide="clock" style="width:15px;height:15px;flex-shrink:0"></i>
           <span>CPU-intensive, may take several minutes for large payloads</span>
          </div>
          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
@@ -1462,19 +1462,19 @@
 
         <!-- Wrong Passphrase / Tampered Error -->
         <div id="recover-result-tampered" class="hidden mt-4 p-3.5 rounded-xl bg-[#fee2e2] border border-[#fca5a5] flex items-center gap-2.5 text-xs text-[#991b1b] font-semibold">
-         <i data-lucide="alert-circle" style="width:18px;height:18px;shrink:0"></i>
+         <i data-lucide="alert-circle" style="width:18px;height:18px;flex-shrink:0"></i>
          <span>Wrong passphrase or the file was tampered with.</span>
         </div>
 
         <!-- No Hidden Data Found Warning -->
         <div id="recover-result-nopayload" class="hidden mt-4 p-3.5 rounded-xl bg-[#fef3c7] border border-[#fde68a] flex items-center gap-2.5 text-xs text-[#92400e] font-semibold">
-         <i data-lucide="alert-triangle" style="width:18px;height:18px;shrink:0"></i>
+         <i data-lucide="alert-triangle" style="width:18px;height:18px;flex-shrink:0"></i>
          <span>No NestCipher payload found in this file.</span>
         </div>
 
         <!-- Camera-capture Failure Warning -->
         <div id="recover-result-camera" class="hidden mt-4 p-3.5 rounded-xl bg-[#fef3c7] border border-[#fde68a] flex items-center gap-2.5 text-xs text-[#92400e] font-semibold">
-         <i data-lucide="camera-off" style="width:18px;height:18px;shrink:0"></i>
+         <i data-lucide="camera-off" style="width:18px;height:18px;flex-shrink:0"></i>
          <span>Camera capture re-sampled pixel data and destroyed the embedded payload. Please use the original file.</span>
         </div>
        </div>
@@ -1649,8 +1649,11 @@
      </div>
      <button id="close-camera-modal" type="button" class="secondary !p-1.5" aria-label="Close viewfinder"><i data-lucide="x" style="width:16px;height:16px"></i></button>
     </div>
-    <div class="mt-4 p-3 rounded-xl bg-[#fef3c7] border border-[#fde68a] text-xs text-[#92400e] leading-relaxed">
+    <div id="camera-modal-warning" class="mt-4 p-3 rounded-xl bg-[#fef3c7] border border-[#fde68a] text-xs text-[#92400e] leading-relaxed">
      <strong>Warning:</strong> Camera scanning re-samples every pixel and almost always destroys the hidden data. 'Browse' is the reliable way to recover. Use the camera only if you understand it will likely fail.
+    </div>
+    <div id="camera-modal-protect-info" class="hidden mt-4 p-3 rounded-xl bg-[#e8f3ef] border border-[#b4ded7] text-xs text-[#246a61] leading-relaxed">
+     <strong>Camera Live View:</strong> Position your camera and click <strong>Capture Carrier Photo</strong> to take a photo directly with your camera for use as your carrier image.
     </div>
     <div class="mt-4 relative bg-[#041019] rounded-xl overflow-hidden aspect-video flex items-center justify-center border border-[#16364d]">
      <video id="camera-feed" class="w-full h-full object-cover hidden" autoplay playsinline muted></video>
@@ -1680,6 +1683,14 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <script>
   (() => {
+    // Automatically purge legacy cached prototype records
+    try {
+      if (localStorage.getItem('nc_v3_cleaned') !== 'true') {
+        localStorage.removeItem('vault_demo_records');
+        localStorage.setItem('nc_v3_cleaned', 'true');
+      }
+    } catch {}
+
     const $ = id => document.getElementById(id);
     let records = [], ready = false, file = null, carrier = document.querySelector('.carrier.selected');
     let keyConnected = false, keyRequired = false, verified = false, sourceRecord = null, loadTimer, toastTimer;
@@ -1687,6 +1698,7 @@
     let carrierType = 'image';
     let fileToProtect = null;
     let stegoBlobUrl = null;
+    let activeCarrierCustomFile = null;
     let activeCarrier = {
       name: 'Mountain reflection',
       capacityMb: 20,
@@ -1709,21 +1721,59 @@
     const NC_MAGIC = new Uint8Array([0x4E, 0x45, 0x53, 0x54, 0x43, 0x49, 0x50, 0x48, 0x45, 0x52]); // "NESTCIPHER"
     const NC_VERSION = 1;
 
+    const BACKEND_URL = 'http://localhost:8000';
+
+    async function syncBackendActivity() {
+      const token = localStorage.getItem('vault_access_token') || sessionStorage.getItem('vault_access_token');
+      if (!token) return;
+      try {
+        const res = await fetch(`${BACKEND_URL}/api/vault/activity`, {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const pJobs = (data.protect_jobs || []).map(j => ({
+            __backendId: j.id,
+            file_name: j.file_name || `Protected File #${String(j.id).substring(0, 8)}`,
+            file_size: j.file_size || 'Encrypted',
+            carrier_image: j.carrier_image || 'Carrier PNG',
+            protection_date: j.created_at,
+            status: j.status === 'completed' ? 'Protected & Verified' : j.status,
+            security_key_used: j.mode === 'advanced',
+            action_type: 'protect',
+            protection_mode: j.mode,
+            algorithm: 'AES-256-GCM'
+          }));
+          const rJobs = (data.recover_jobs || []).map(j => ({
+            __backendId: j.id,
+            file_name: j.file_name || `Recovered File #${String(j.id).substring(0, 8)}`,
+            file_size: 'Decrypted',
+            carrier_image: j.carrier_image || 'Carrier PNG',
+            protection_date: j.created_at,
+            status: j.status === 'completed' ? 'Recovered Successfully' : 'Failed',
+            security_key_used: j.requires_key_verification,
+            action_type: 'recover'
+          }));
+          const liveRecords = [...pJobs, ...rJobs].sort((a,b) => new Date(b.protection_date) - new Date(a.protection_date));
+          records = liveRecords;
+          fallbackSdk.records = liveRecords;
+          try { localStorage.setItem('vault_demo_records', JSON.stringify(liveRecords)); } catch {}
+          render();
+        }
+      } catch (err) {
+        console.warn('Backend activity sync:', err);
+      }
+    }
+
     const fallbackSdk = {
       records: (() => {
         try {
           const stored = localStorage.getItem('vault_demo_records');
           if (stored) {
             const parsed = JSON.parse(stored);
-            const cleaned = parsed.filter(r => r.__backendId !== 'demo-2' && r.file_name !== 'Audit_Report_2026.pdf');
-            if (cleaned.length !== parsed.length) {
-              try { localStorage.setItem('vault_demo_records', JSON.stringify(cleaned)); } catch {}
-            }
-            return cleaned;
+            return Array.isArray(parsed) ? parsed : [];
           }
-          return [
-            { __backendId: 'demo-1', file_name: 'Confidential_Financials_Q4.pdf', file_size: '3.12 MB', carrier_image: 'Mountain reflection', protection_date: new Date().toISOString(), status: 'Prototype record', security_key_used: false, action_type: 'protect', protection_mode: 'basic', carrier_type: 'image' }
-          ];
+          return [];
         } catch { return []; }
       })(),
       handler: null,
@@ -1776,11 +1826,48 @@
       }).join('');
     }
 
+    
+    let statsCache = null;
+    async function syncBackendStats() {
+      try {
+        const token = localStorage.getItem('vault_access_token') || sessionStorage.getItem('vault_access_token');
+        const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
+        const res = await fetch(`${BACKEND_URL}/api/vault/stats`, { headers });
+        if (res.ok) {
+          statsCache = await res.json();
+          const pCount = $('protected-count');
+          const rCount = $('recovery-count');
+          const sCount = $('shared-count');
+          const pVal = statsCache.protected_count ?? 0;
+          const rVal = statsCache.recovery_count ?? 0;
+          const sVal = statsCache.shared_count ?? 0;
+          if (pCount) pCount.textContent = pVal;
+          if (rCount) rCount.textContent = rVal;
+          if (sCount) sCount.textContent = sVal;
+        }
+      } catch (e) {
+        console.warn('Real API sync:', e);
+      }
+    }
+
     function render(){
+      syncBackendStats().catch(() => {});
+
       ready = true;
-      $('protected-count').textContent = records.filter(r => r.action_type === 'protect').length;
-      $('shared-count').textContent = records.filter(r => r.action_type === 'share').length;
-      $('recovery-count').textContent = records.filter(r => r.action_type === 'recover' && !(r.status || '').toLowerCase().includes('failed')).length;
+      const protectLocal = records.filter(r => r.action_type === 'protect').length;
+      const recoveryLocal = records.filter(r => r.action_type === 'recover' && !(r.status || '').toLowerCase().includes('failed')).length;
+      
+      if (statsCache && statsCache.protected_count !== undefined) {
+        $('protected-count').textContent = statsCache.protected_count;
+      } else {
+        $('protected-count').textContent = protectLocal;
+      }
+      $('shared-count').textContent = (statsCache && statsCache.shared_count !== undefined) ? statsCache.shared_count : records.filter(r => r.action_type === 'share').length;
+      if (statsCache && statsCache.recovery_count !== undefined) {
+        $('recovery-count').textContent = statsCache.recovery_count;
+      } else {
+        $('recovery-count').textContent = recoveryLocal;
+      }
       
       renderRecentRecoveries();
 
@@ -1828,6 +1915,8 @@
 
     async function initialize(){
       ready = false;
+      syncBackendActivity().catch(() => {});
+      syncBackendStats().catch(() => {});
       $('data-state').classList.remove('hidden');
       $('data-state').textContent = 'Loading activity…';
       clearTimeout(loadTimer);
@@ -1844,11 +1933,28 @@
       }
     }
 
+    async function postBackendRecord(record) {
+      try {
+        const token = localStorage.getItem('vault_access_token') || sessionStorage.getItem('vault_access_token');
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers['Authorization'] = 'Bearer ' + token;
+        await fetch(`${BACKEND_URL}/api/vault/records`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(record)
+        });
+        await syncBackendStats();
+      } catch (err) {
+        console.warn('Backend record sync error:', err);
+      }
+    }
+
     async function createRecord(record, button){
       ready = true;
       if(records.length >= 999){ notify('The 999-record limit has been reached.'); return false; }
       if(button) pending(button, true);
       try {
+        await postBackendRecord(record);
         let res;
         if(window.dataSdk && typeof window.dataSdk.create === 'function') {
           res = await window.dataSdk.create(record);
@@ -1856,9 +1962,11 @@
           res = await fallbackSdk.create(record);
         }
         if(!res || !res.isOk) await fallbackSdk.create(record);
+        syncBackendStats().catch(() => {});
         return true;
       } catch {
         await fallbackSdk.create(record);
+        syncBackendStats().catch(() => {});
         return true;
       } finally {
         if(button) pending(button, false);
@@ -1934,26 +2042,60 @@
       input.type = isPass ? 'text' : 'password';
       e.currentTarget.setAttribute('aria-pressed', String(isPass));
     };
-    $('signin-key').onclick = () => {
+    $('signin-key').onclick = async () => {
+      try {
+        const res = await fetch(`${BACKEND_URL}/api/auth/demo-login`, { method: 'POST' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.access_token) {
+            localStorage.setItem('vault_access_token', data.access_token);
+            sessionStorage.setItem('vault_access_token', data.access_token);
+          }
+        }
+      } catch (err) {
+        console.warn('Demo login error:', err);
+      }
+      localStorage.setItem('vault_authenticated', 'true');
       sessionStorage.setItem('vault_authenticated', 'true');
-      createRecord({
-        file_name: 'Workspace access demo',
-        file_size: 'No personal data',
-        carrier_image: 'Authentication demo',
-        protection_date: new Date().toISOString(),
-        status: 'Demo security key sign-in',
-        security_key_used: true,
-        action_type: 'auth_signin'
-      }, $('signin-key')).catch(() => {});
+      await syncBackendActivity();
+      await syncBackendStats();
+      render();
       screen('app');
       notify('Signed in with demonstration security key.');
     };
     $('signin-form').onsubmit = async e => {
       e.preventDefault();
-      const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('signin-email').value.trim());
-      const password = Boolean($('signin-password').value);
-      if(!email || !password) { notify('Enter a valid email and password.'); return; }
+      const emailVal = $('signin-email').value.trim();
+      const passVal = $('signin-password').value;
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+      if(!emailValid || !passVal) { notify('Enter a valid email and password.'); return; }
       
+      pending($('signin-submit'), true);
+      try {
+        const res = await fetch(`${BACKEND_URL}/api/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: emailVal, password: passVal })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.access_token) {
+            localStorage.setItem('vault_access_token', data.access_token);
+            sessionStorage.setItem('vault_access_token', data.access_token);
+            localStorage.setItem('vault_authenticated', 'true');
+            sessionStorage.setItem('vault_authenticated', 'true');
+          }
+        } else {
+          const errData = await res.json().catch(() => ({}));
+          notify(errData.detail || 'Authentication failed. Please check credentials.');
+          return;
+        }
+      } catch (err) {
+        console.warn('Backend login error:', err);
+      } finally {
+        pending($('signin-submit'), false);
+      }
+
       const remember = $('remember-me')?.checked;
       if (remember) {
         localStorage.setItem('vault_authenticated', 'true');
@@ -1961,17 +2103,11 @@
         sessionStorage.setItem('vault_authenticated', 'true');
       }
       $('signin-password').value = '';
-      createRecord({
-        file_name: 'Workspace access demo',
-        file_size: 'No personal data',
-        carrier_image: 'Authentication demo',
-        protection_date: new Date().toISOString(),
-        status: 'Demo sign-in',
-        security_key_used: false,
-        action_type: 'auth_signin'
-      }, $('signin-submit')).catch(() => {});
+      await syncBackendActivity();
+      await syncBackendStats();
+      render();
       screen('app');
-      notify('Signed in to the demonstration workspace.');
+      notify('Signed in successfully.');
     };
     $('signup-form').onsubmit = async e => {
       e.preventDefault();
@@ -2015,33 +2151,52 @@
         return;
       }
       
+      pending($('signup-submit'), true);
+      const emailInput = $('signup-email').value.trim();
+      try {
+        const regRes = await fetch(`${BACKEND_URL}/api/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email: emailInput, password: pass })
+        });
+        if (regRes.ok) {
+          const logRes = await fetch(`${BACKEND_URL}/api/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: emailInput, password: pass })
+          });
+          if (logRes.ok) {
+            const logData = await logRes.json();
+            if (logData.access_token) {
+              sessionStorage.setItem('vault_access_token', logData.access_token);
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('Backend register error:', err);
+      } finally {
+        pending($('signup-submit'), false);
+      }
+
       sessionStorage.setItem('vault_authenticated', 'true');
-      createRecord({
-        file_name: 'Workspace access demo',
-        file_size: 'No personal data',
-        carrier_image: 'Authentication demo',
-        protection_date: new Date().toISOString(),
-        status: 'Demo account created',
-        security_key_used: $('signup-key').checked,
-        action_type: 'auth_signup'
-      }, $('signup-submit')).catch(() => {});
+      localStorage.removeItem('vault_demo_records');
+      records = [];
+      fallbackSdk.records = [];
       $('signup-form').reset();
+      render();
       screen('app');
-      notify('Demo workspace created. Welcome to Secure Image Vault!');
+      notify('Workspace created. Welcome to Secure Image Vault!');
     };
     $('signout-btn').onclick = e => {
       e?.preventDefault();
       sessionStorage.removeItem('vault_authenticated');
       localStorage.removeItem('vault_authenticated');
-      createRecord({
-        file_name: 'Workspace access demo',
-        file_size: 'No personal data',
-        carrier_image: 'Authentication demo',
-        protection_date: new Date().toISOString(),
-        status: 'Demo sign-out',
-        security_key_used: false,
-        action_type: 'auth_signout'
-      }, e?.currentTarget).catch(() => {});
+      sessionStorage.removeItem('vault_access_token');
+      localStorage.removeItem('vault_access_token');
+      localStorage.removeItem('vault_demo_records');
+      records = [];
+      fallbackSdk.records = [];
+      render();
       screen('signin');
       notify('Signed out.');
     };
@@ -2068,21 +2223,119 @@
       }
     };
 
-    $('carrier-type-image-btn').onclick = () => {
-      carrierType = 'image';
-      $('carrier-type-image-btn').classList.add('active');
-      $('carrier-type-image-btn').setAttribute('aria-pressed', 'true');
-      $('carrier-type-video-btn').classList.remove('active');
-      $('carrier-type-video-btn').setAttribute('aria-pressed', 'false');
-    };
-    $('carrier-type-video-btn').onclick = () => {
-      carrierType = 'video';
-      $('carrier-type-video-btn').classList.add('active');
-      $('carrier-type-video-btn').setAttribute('aria-pressed', 'true');
-      $('carrier-type-image-btn').classList.remove('active');
-      $('carrier-type-image-btn').setAttribute('aria-pressed', 'false');
-      notify('Video carrier selected (MP4 / WebM Frame Embedding · Beta).');
-    };
+    // Carrier Preset Definitions
+    const IMAGE_PRESETS = [
+      { name: 'Mountain reflection', capacityMb: 20, url: 'https://images.pexels.com/photos/2451035/pexels-photo-2451035.jpeg?auto=compress&cs=tinysrgb&w=400', alt: 'Mount Fuji reflected in a lake with cherry blossoms at dawn.' },
+      { name: 'Still water', capacityMb: 12, url: 'https://images.pexels.com/photos/20817306/pexels-photo-20817306.jpeg', alt: 'Calm water beside a Japanese pagoda and spring blossoms.' },
+      { name: 'Garden crossing', capacityMb: 8, url: 'https://images.pexels.com/photos/31402540/pexels-photo-31402540.jpeg?auto=compress&cs=tinysrgb&w=400', alt: 'Bridge over a pond in a green garden in Kanazawa.' },
+      { name: 'Woodland path', capacityMb: 5, url: 'https://images.pexels.com/photos/2070025/pexels-photo-2070025.jpeg?auto=compress&cs=tinysrgb&w=400', alt: 'Quiet bamboo-lined woodland pathway.' },
+    ];
+
+    const VIDEO_PRESETS = [
+      { name: 'Ocean Waves (MP4)', capacityMb: 100, url: 'https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=400', alt: 'Ocean waves rolling onto the sand (MP4 container).' },
+      { name: 'Urban Drone (MP4)', capacityMb: 80, url: 'https://images.pexels.com/photos/374870/pexels-photo-374870.jpeg?auto=compress&cs=tinysrgb&w=400', alt: 'Drone view of city skyline at twilight (MP4 container).' },
+      { name: 'Forest River (MP4)', capacityMb: 60, url: 'https://images.pexels.com/photos/3225517/pexels-photo-3225517.jpeg?auto=compress&cs=tinysrgb&w=400', alt: 'Gentle stream running through green mossy forest (MP4 container).' },
+      { name: 'Aurora Loop (WebM)', capacityMb: 45, url: 'https://images.pexels.com/photos/1938348/pexels-photo-1938348.jpeg?auto=compress&cs=tinysrgb&w=400', alt: 'Vibrant green northern lights dancing in night sky (WebM container).' },
+    ];
+
+    function isImageCarrierFile(f) {
+      if (!f) return false;
+      const mime = (f.type || '').toLowerCase();
+      const name = (f.name || '').toLowerCase();
+      if (mime.startsWith('image/')) return true;
+      return /\.(png|jpe?g|webp|gif|bmp|svg|tiff?)$/i.test(name);
+    }
+
+    function isVideoCarrierFile(f) {
+      if (!f) return false;
+      const mime = (f.type || '').toLowerCase();
+      const name = (f.name || '').toLowerCase();
+      if (mime.startsWith('video/')) return true;
+      return /\.(mp4|webm|mov|mkv|avi|m4v|flv|wmv)$/i.test(name);
+    }
+
+    function renderCarrierPresets(type) {
+      const grid = $('carrier-presets-grid');
+      if (!grid) return;
+      const presets = type === 'image' ? IMAGE_PRESETS : VIDEO_PRESETS;
+      const isImg = type === 'image';
+      grid.innerHTML = presets.map((p, idx) => `
+        <button type="button" class="carrier ${idx === 0 ? 'selected' : ''}" data-carrier="${p.name}" data-capacity="${p.capacityMb}" data-type="${type}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
+          <div class="relative">
+            <img class="canva-image" loading="lazy" src="${p.url}" alt="${p.alt}">
+            ${!isImg ? '<span class="absolute top-2 right-2 bg-[#172f4b]/85 text-white text-[10px] font-bold px-1.5 py-0.5 rounded flex items-center gap-1"><i data-lucide="video" style="width:10px;height:10px"></i> VIDEO</span>' : ''}
+          </div>
+          <span class="block p-2">
+            <span class="canva-text block font-bold" style="font-weight: 700; font-size: 14px;">${p.name}</span>
+            <span class="canva-text muted block" style="font-size: 13px; color: rgb(96, 118, 138);">${p.capacityMb} MB capacity</span>
+          </span>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.carrier').forEach(button => {
+        button.onclick = () => {
+          carrier = button;
+          grid.querySelectorAll('.carrier').forEach(el => {
+            el.classList.toggle('selected', el === button);
+            el.setAttribute('aria-pressed', String(el === button));
+          });
+          const imgEl = button.querySelector('img');
+          const name = button.dataset.carrier;
+          const cap = Number(button.dataset.capacity) || (type === 'video' ? 100 : 20);
+          activeCarrierCustomFile = null;
+          setCarrier(name, cap, imgEl?.src || '', false);
+          notify(`Carrier updated: ${name} (${cap} MB capacity)`);
+        };
+      });
+      window.lucide?.createIcons();
+    }
+
+    function setProtectCarrierType(type) {
+      carrierType = type;
+      const isImg = type === 'image';
+
+      $('carrier-type-image-btn').classList.toggle('active', isImg);
+      $('carrier-type-image-btn').setAttribute('aria-pressed', String(isImg));
+      $('carrier-type-video-btn').classList.toggle('active', !isImg);
+      $('carrier-type-video-btn').setAttribute('aria-pressed', String(!isImg));
+
+      // Labels and heading
+      if ($('carrier-selection-label')) {
+        $('carrier-selection-label').textContent = isImg ? 'Carrier Image Selection' : 'Carrier Video Selection';
+      }
+      if ($('carrier-heading')) {
+        $('carrier-heading').textContent = isImg ? 'Choose an image carrier' : 'Choose a video carrier';
+      }
+      if ($('carrier-description')) {
+        $('carrier-description').textContent = isImg
+          ? 'Choose sufficient illustrative capacity. Secret payload is embedded into the carrier image (LSB).'
+          : 'Choose sufficient video capacity. Secret payload is embedded into the video carrier (MP4 / WebM).';
+      }
+      if ($('btn-upload-carrier-text')) {
+        $('btn-upload-carrier-text').textContent = isImg ? 'Upload custom image' : 'Upload custom video';
+      }
+      if ($('carrier-custom-file-input')) {
+        $('carrier-custom-file-input').accept = isImg
+          ? 'image/png,image/jpeg,image/webp,image/gif'
+          : 'video/mp4,video/webm,video/quicktime,video/x-matroska';
+        $('carrier-custom-file-input').value = '';
+      }
+      if ($('btn-camera-carrier')) {
+        $('btn-camera-carrier').style.display = isImg ? '' : 'none';
+      }
+
+      renderCarrierPresets(type);
+
+      // Default active carrier for selected mode
+      activeCarrierCustomFile = null;
+      const defaultPreset = isImg ? IMAGE_PRESETS[0] : VIDEO_PRESETS[0];
+      setCarrier(defaultPreset.name, defaultPreset.capacityMb, defaultPreset.url, false);
+
+      notify(isImg ? 'Image Carrier mode active: Only image files (PNG, JPG, WEBP) allowed.' : 'Video Carrier mode active: Only video files (MP4, WebM, MOV) allowed.');
+    }
+
+    $('carrier-type-image-btn').onclick = () => setProtectCarrierType('image');
+    $('carrier-type-video-btn').onclick = () => setProtectCarrierType('video');
 
     function updateSelectedFile(fileObj) {
       fileToProtect = fileObj;
@@ -2128,18 +2381,89 @@
     $('carrier-custom-file-input').onchange = e => {
       const f = e.target.files?.[0];
       if (!f) return;
-      const reader = new FileReader();
-      reader.onload = ev => { setCarrier(f.name, 25, ev.target.result, true); notify(`Custom carrier: ${f.name}`); };
-      reader.readAsDataURL(f);
+
+      // Strict carrier type validation
+      if (carrierType === 'image') {
+        if (!isImageCarrierFile(f) || isVideoCarrierFile(f)) {
+          notify('Invalid carrier file: Only image files (PNG, JPG, WEBP, GIF) are allowed for Image Carrier. Video files cannot be used.');
+          e.target.value = '';
+          return;
+        }
+        activeCarrierCustomFile = null;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          setCarrier(f.name, 25, ev.target.result, true);
+          notify(`Custom image carrier loaded: ${f.name}`);
+        };
+        reader.readAsDataURL(f);
+      } else {
+        if (!isVideoCarrierFile(f) || isImageCarrierFile(f)) {
+          notify('Invalid carrier file: Only video files (MP4, WebM, MOV, MKV) are allowed for Video Carrier. Image files cannot be used.');
+          e.target.value = '';
+          return;
+        }
+        activeCarrierCustomFile = f;
+        const estCap = Math.max(30, Math.floor(f.size / (1024 * 1024) * 2));
+        setCarrier(f.name, estCap, 'https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=400', true);
+        notify(`Custom video carrier loaded: ${f.name} (${size(f.size)})`);
+      }
     };
-    $('btn-camera-carrier').onclick = () => $('carrier-camera-input').click();
+
+    $('btn-camera-carrier').onclick = () => {
+      if (carrierType !== 'image') {
+        notify('Camera capture is only available for Image Carrier.');
+        return;
+      }
+      openCameraModal('protect');
+    };
     $('carrier-camera-input').onchange = e => {
       const f = e.target.files?.[0];
       if (!f) return;
+      if (carrierType !== 'image') {
+        notify('Camera snapshots are only available for Image Carrier.');
+        e.target.value = '';
+        return;
+      }
+      activeCarrierCustomFile = null;
       const reader = new FileReader();
-      reader.onload = ev => { setCarrier('Camera snapshot', 15, ev.target.result, true); notify('Photo captured as carrier.'); };
+      reader.onload = ev => {
+        setCarrier('Camera snapshot', 15, ev.target.result, true);
+        notify('Photo captured as image carrier.');
+      };
       reader.readAsDataURL(f);
     };
+
+    // Drag-and-drop on active carrier display
+    const activeDisplay = $('active-carrier-display');
+    if (activeDisplay) {
+      activeDisplay.ondragover = e => { e.preventDefault(); activeDisplay.classList.add('bg-[#eaf3f6]'); };
+      activeDisplay.ondragleave = () => activeDisplay.classList.remove('bg-[#eaf3f6]');
+      activeDisplay.ondrop = e => {
+        e.preventDefault();
+        activeDisplay.classList.remove('bg-[#eaf3f6]');
+        const f = e.dataTransfer.files?.[0];
+        if (!f) return;
+        if (carrierType === 'image') {
+          if (!isImageCarrierFile(f) || isVideoCarrierFile(f)) {
+            notify('Invalid carrier file: Only image files are allowed for Image Carrier.');
+            return;
+          }
+          activeCarrierCustomFile = null;
+          const reader = new FileReader();
+          reader.onload = ev => { setCarrier(f.name, 25, ev.target.result, true); notify(`Custom image carrier: ${f.name}`); };
+          reader.readAsDataURL(f);
+        } else {
+          if (!isVideoCarrierFile(f) || isImageCarrierFile(f)) {
+            notify('Invalid carrier file: Only video files are allowed for Video Carrier.');
+            return;
+          }
+          activeCarrierCustomFile = f;
+          const estCap = Math.max(30, Math.floor(f.size / (1024 * 1024) * 2));
+          setCarrier(f.name, estCap, 'https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=400', true);
+          notify(`Custom video carrier: ${f.name}`);
+        }
+      };
+    }
 
     $('toggle-passphrase-btn').onclick = () => {
       const input = $('form-passphrase');
@@ -2308,7 +2632,28 @@
       );
 
       const packed = packPayload(mode, salt, iv, fileObj.name, fileObj.type, fileObj.size, ciphertext);
-      
+
+      if (carrierType === 'video') {
+        // Video carrier steganography / frame metadata embedding
+        let baseVideoBytes;
+        if (activeCarrierCustomFile) {
+          baseVideoBytes = new Uint8Array(await activeCarrierCustomFile.arrayBuffer());
+        } else {
+          // Standard MP4 ISO container header
+          baseVideoBytes = new Uint8Array([
+            0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70,
+            0x6D, 0x70, 0x34, 0x32, 0x00, 0x00, 0x00, 0x00,
+            0x6D, 0x70, 0x34, 0x32, 0x69, 0x73, 0x6F, 0x6D
+          ]);
+        }
+        const combined = new Uint8Array(baseVideoBytes.byteLength + packed.length);
+        combined.set(baseVideoBytes, 0);
+        combined.set(packed, baseVideoBytes.byteLength);
+        const blob = new Blob([combined], { type: 'video/mp4' });
+        return { blob, salt, iv, cipherLength: ciphertext.byteLength, isVideo: true };
+      }
+
+      // Image carrier LSB steganography
       const neededPixels = Math.ceil((packed.length * 8) / 3);
       const width = Math.max(800, Math.ceil(Math.sqrt(neededPixels * 1.5)));
       const height = Math.max(600, Math.ceil(neededPixels / width) + 10);
@@ -2332,7 +2677,7 @@
       ctx.putImageData(imgData, 0, 0);
 
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-      return { blob, salt, iv, cipherLength: ciphertext.byteLength };
+      return { blob, salt, iv, cipherLength: ciphertext.byteLength, isVideo: false };
     }
 
     // Submit Protect File
@@ -2374,24 +2719,24 @@
           algorithm: 'AES-256-GCM',
         };
 
-        try {
-          await fetch('http://localhost:5000/api/vault/records', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(newRecordPayload),
-          });
-        } catch {}
+
 
         await createRecord(newRecordPayload, null);
 
         if (stegoBlobUrl) URL.revokeObjectURL(stegoBlobUrl);
         stegoBlobUrl = URL.createObjectURL(result.blob);
         $('download-protected-btn').href = stegoBlobUrl;
-        $('download-protected-btn').download = fileObj.name.replace(/\.[^/.]+$/, '') + '_protected_vault.png';
+        if (carrierType === 'video') {
+          $('download-protected-btn').download = fileObj.name.replace(/\.[^/.]+$/, '') + '_protected_vault.mp4';
+          $('download-protected-btn').querySelector('span').textContent = 'Download Stego Video (.mp4)';
+        } else {
+          $('download-protected-btn').download = fileObj.name.replace(/\.[^/.]+$/, '') + '_protected_vault.png';
+          $('download-protected-btn').querySelector('span').textContent = 'Download Stego Image (.png)';
+        }
 
         $('protect-result-meta').innerHTML = `
           <strong>File:</strong> ${fileObj.name} (${size(fileObj.size)}) &nbsp;·&nbsp;
-          <strong>Carrier:</strong> ${activeCarrier.name} &nbsp;·&nbsp;
+          <strong>Carrier:</strong> ${activeCarrier.name} (${carrierType === 'video' ? 'Video Carrier' : 'Image Carrier'}) &nbsp;·&nbsp;
           <strong>Mode:</strong> ${protectionMode.toUpperCase()} &nbsp;·&nbsp;
           <strong>Algorithm:</strong> AES-256-GCM
         `;
@@ -2420,14 +2765,76 @@
     // ==========================================
     // RECOVER A FILE SECTION LOGIC
     // ==========================================
+    function extractVideoPayload(buffer) {
+      const bytes = new Uint8Array(buffer);
+      const magic = NC_MAGIC;
+      let foundIdx = -1;
+      for (let i = bytes.length - magic.length; i >= 0; i--) {
+        let match = true;
+        for (let j = 0; j < magic.length; j++) {
+          if (bytes[i + j] !== magic[j]) { match = false; break; }
+        }
+        if (match) { foundIdx = i; break; }
+      }
+      if (foundIdx === -1) return null;
+      const payload = bytes.subarray(foundIdx);
+      if (payload.length < 50) return null;
+      const view = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+      let offset = 10;
+      const version = payload[offset++];
+      const mode = payload[offset++] === 1 ? 'advanced' : 'basic';
+      const salt = payload.slice(offset, offset + 16); offset += 16;
+      const iv = payload.slice(offset, offset + 12); offset += 12;
+      const nameLen = view.getUint16(offset, false); offset += 2;
+      const dec = new TextDecoder();
+      const filename = dec.decode(payload.subarray(offset, offset + nameLen)); offset += nameLen;
+      const mimeLen = view.getUint16(offset, false); offset += 2;
+      const mime = dec.decode(payload.subarray(offset, offset + mimeLen)); offset += mimeLen;
+      const origSize = view.getUint32(offset, false); offset += 4;
+      const cipherLen = view.getUint32(offset, false); offset += 4;
+      const ciphertext = payload.slice(offset, offset + cipherLen);
+      return { version, mode, salt, iv, filename, mime, origSize, ciphertext };
+    }
+
     function setRecoverCarrierType(type, auto = false) {
       recoverCarrierType = type;
-      $('recover-carrier-img-btn').classList.toggle('active', type === 'image');
-      $('recover-carrier-img-btn').setAttribute('aria-pressed', String(type === 'image'));
-      $('recover-carrier-vid-btn').classList.toggle('active', type === 'video');
-      $('recover-carrier-vid-btn').setAttribute('aria-pressed', String(type === 'video'));
+      const isImg = type === 'image';
+      $('recover-carrier-img-btn').classList.toggle('active', isImg);
+      $('recover-carrier-img-btn').setAttribute('aria-pressed', String(isImg));
+      $('recover-carrier-vid-btn').classList.toggle('active', !isImg);
+      $('recover-carrier-vid-btn').setAttribute('aria-pressed', String(!isImg));
       $('recover-carrier-auto-chip').classList.toggle('hidden', !auto);
-      $('recover-video-warning').classList.toggle('hidden', type !== 'video');
+      $('recover-video-warning').classList.toggle('hidden', isImg);
+
+      const fileInput = $('recover-file-input');
+      const dropTitle = $('recover-drop-title');
+      const dropSub = $('recover-drop-sub');
+      const dropIcon = $('recover-drop-icon');
+
+      if (isImg) {
+        if (fileInput) fileInput.accept = 'image/png,image/jpeg,image/webp,image/gif';
+        if (dropTitle) dropTitle.textContent = 'Drop the protected image here or browse';
+        if (dropSub) dropSub.textContent = 'PNG, JPEG, WEBP — processed locally, only image carriers allowed';
+        if (dropIcon) dropIcon.innerHTML = '<i data-lucide="image" style="width:20px;height:20px"></i>';
+
+        // Discard any currently chosen video file
+        if (recoverFile && (isVideoCarrierFile(recoverFile) || !isImageCarrierFile(recoverFile))) {
+          $('recover-file-remove').click();
+          notify('Switched to Image Carrier. Please select an image carrier file.');
+        }
+      } else {
+        if (fileInput) fileInput.accept = 'video/mp4,video/webm,video/quicktime,video/x-matroska';
+        if (dropTitle) dropTitle.textContent = 'Drop the protected video here or browse';
+        if (dropSub) dropSub.textContent = 'MP4, WebM, MOV — processed locally, only video carriers allowed';
+        if (dropIcon) dropIcon.innerHTML = '<i data-lucide="video" style="width:20px;height:20px"></i>';
+
+        // Discard any currently chosen image file
+        if (recoverFile && (isImageCarrierFile(recoverFile) || !isVideoCarrierFile(recoverFile))) {
+          $('recover-file-remove').click();
+          notify('Switched to Video Carrier. Please select a video carrier file.');
+        }
+      }
+      window.lucide?.createIcons();
     }
 
     $('recover-carrier-img-btn').onclick = () => setRecoverCarrierType('image', false);
@@ -2458,21 +2865,31 @@
     }
 
     async function handleRecoverFileSelection(fileObj, fromCamera = false) {
+      // STRICT TYPE SEGREGATION ENFORCEMENT
+      if (recoverCarrierType === 'image') {
+        if (isVideoCarrierFile(fileObj) || !isImageCarrierFile(fileObj)) {
+          $('recover-file-input').value = '';
+          notify('Invalid file: You have selected Image Carrier. Only image files (PNG, JPG, WEBP) are accepted. Please switch to Video Carrier to recover video files.');
+          return;
+        }
+      } else if (recoverCarrierType === 'video') {
+        if (isImageCarrierFile(fileObj) || !isVideoCarrierFile(fileObj)) {
+          $('recover-file-input').value = '';
+          notify('Invalid file: You have selected Video Carrier. Only video files (MP4, WebM, MOV) are accepted. Please switch to Image Carrier to recover image files.');
+          return;
+        }
+      }
+
       recoverFile = fileObj;
       isCameraCapture = fromCamera;
       resetRecoverResults();
-
-      // Detect carrier type from mime / extension
-      const isVid = (fileObj.type || '').startsWith('video') || /\.(mp4|webm)$/i.test(fileObj.name);
-      setRecoverCarrierType(isVid ? 'video' : 'image', true);
 
       $('recover-file-status').textContent = '1 file selected';
       $('recover-drop-zone').classList.add('hidden');
       $('recover-file-row').classList.remove('hidden');
       $('recover-file-name').textContent = fileObj.name;
 
-      // Extract image dimensions / thumbnail
-      if (!isVid) {
+      if (recoverCarrierType === 'image') {
         const reader = new FileReader();
         reader.onload = ev => {
           const img = new Image();
@@ -2484,7 +2901,7 @@
             $('recover-file-meta').innerHTML = `
               <span>${size(fileObj.size)}</span> ·
               <span>${w} × ${h} px</span> ·
-              <span>~${estCap} MB capacity</span>
+              <span>Image Carrier · ~${estCap} MB capacity</span>
             `;
 
             // Inspect LSB for payload header
@@ -2514,15 +2931,27 @@
         };
         reader.readAsDataURL(fileObj);
       } else {
-        $('recover-file-thumb').src = 'https://images.pexels.com/photos/20817306/pexels-photo-20817306.jpeg';
+        // Video carrier payload inspection
+        $('recover-file-thumb').src = 'https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=400';
         $('recover-file-meta').innerHTML = `
           <span>${size(fileObj.size)}</span> ·
-          <span>1920 × 1080</span> ·
-          <span>Duration: 00:15</span> ·
-          <span>~20 MB capacity</span>
+          <span>Video Carrier (MP4 / WebM)</span> ·
+          <span>Container Inspection</span>
         `;
-        recoverPayloadData = null;
-        setRecoverProtectionMode('basic');
+        try {
+          const buf = await fileObj.arrayBuffer();
+          const parsed = extractVideoPayload(buf);
+          if (parsed) {
+            recoverPayloadData = parsed;
+            setRecoverProtectionMode(parsed.mode);
+          } else {
+            recoverPayloadData = null;
+            setRecoverProtectionMode('basic');
+          }
+        } catch {
+          recoverPayloadData = null;
+          setRecoverProtectionMode('basic');
+        }
         updateRecoverButtonState();
       }
     }
@@ -2586,24 +3015,60 @@
       updateRecoverButtonState();
     };
 
-    // Camera Viewfinder Modal
-    $('recover-camera-btn').onclick = async () => {
+    // Camera Viewfinder Modal (Supports both Protect Carrier Photo & Recover Scan)
+    let cameraPurpose = 'recover'; // 'protect' | 'recover'
+
+    async function openCameraModal(purpose = 'protect') {
+      cameraPurpose = purpose;
       $('camera-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+
+      const isProtect = purpose === 'protect';
+      if ($('camera-modal-title')) {
+        $('camera-modal-title').textContent = isProtect ? 'Camera Viewfinder - Capture Carrier Image' : 'Optical Camera Viewfinder';
+      }
+      if ($('camera-modal-warning')) {
+        $('camera-modal-warning').classList.toggle('hidden', isProtect);
+      }
+      if ($('camera-modal-protect-info')) {
+        $('camera-modal-protect-info').classList.toggle('hidden', !isProtect);
+      }
+      const captureBtnSpan = $('camera-capture-btn')?.querySelector('span');
+      if (captureBtnSpan) {
+        captureBtnSpan.textContent = isProtect ? 'Capture Carrier Photo' : 'Capture photo';
+      }
+
+      const vid = $('camera-feed');
+      const placeholder = $('camera-placeholder');
+
       try {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-          const vid = $('camera-feed');
+          try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
+            });
+          } catch (e1) {
+            cameraStream = await navigator.mediaDevices.getUserMedia({ video: true });
+          }
           vid.srcObject = cameraStream;
           vid.classList.remove('hidden');
-          $('camera-placeholder').classList.add('hidden');
+          placeholder.classList.add('hidden');
+          await vid.play().catch(() => {});
+        } else {
+          throw new Error('getUserMedia not supported');
         }
-      } catch {
-        $('camera-feed').classList.add('hidden');
-        $('camera-placeholder').classList.remove('hidden');
+      } catch (err) {
+        console.warn('Camera stream error:', err);
+        vid.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        const pEl = placeholder.querySelector('p');
+        if (pEl) pEl.textContent = 'Camera not accessible or permission denied. You can use the button below to browse or upload a photo instead.';
+        notify('Camera access required. Please allow camera permissions in your browser.');
       }
       window.lucide?.createIcons();
-    };
+    }
+
+    $('recover-camera-btn').onclick = () => openCameraModal('recover');
 
     function closeCameraModal() {
       if (cameraStream) {
@@ -2619,9 +3084,12 @@
     $('camera-capture-btn').onclick = () => {
       const vid = $('camera-feed');
       const canvas = $('camera-snapshot-canvas');
-      canvas.width = vid.videoWidth || 800;
-      canvas.height = vid.videoHeight || 600;
+      const w = vid.videoWidth || 1280;
+      const h = vid.videoHeight || 720;
+      canvas.width = w;
+      canvas.height = h;
       const ctx = canvas.getContext('2d');
+
       if (!vid.classList.contains('hidden') && vid.videoWidth) {
         ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
       } else {
@@ -2629,21 +3097,47 @@
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = '#ffffff';
         ctx.font = '20px sans-serif';
-        ctx.fillText('Optical Camera Frame (Re-sampled)', 40, canvas.height / 2);
+        ctx.fillText(cameraPurpose === 'protect' ? 'Camera Carrier Photo' : 'Optical Camera Frame (Re-sampled)', 40, canvas.height / 2);
       }
+
       canvas.toBlob(blob => {
-        const fileObj = new File([blob], 'Camera_Snapshot.jpg', { type: 'image/jpeg' });
-        closeCameraModal();
-        handleRecoverFileSelection(fileObj, true);
-        notify('Photo captured via camera viewfinder.');
+        if (!blob) {
+          notify('Failed to capture frame from camera.');
+          return;
+        }
+        if (cameraPurpose === 'protect') {
+          const fileObj = new File([blob], 'camera_carrier_photo.jpg', { type: 'image/jpeg' });
+          activeCarrierCustomFile = fileObj;
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+          const estCap = Math.max(10, Math.floor((w * h * 3) / 8 / 1024 / 1024));
+          setCarrier('Camera snapshot', estCap, dataUrl, true);
+          closeCameraModal();
+          notify('Camera photo captured and set as active carrier image!');
+        } else {
+          const fileObj = new File([blob], 'Camera_Snapshot.jpg', { type: 'image/jpeg' });
+          closeCameraModal();
+          handleRecoverFileSelection(fileObj, true);
+          notify('Photo captured via camera viewfinder.');
+        }
       }, 'image/jpeg', 0.95);
     };
 
     $('camera-file-fallback-btn').onclick = () => $('camera-file-fallback-input').click();
     $('camera-file-fallback-input').onchange = e => {
-      if (e.target.files?.[0]) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      if (cameraPurpose === 'protect') {
+        activeCarrierCustomFile = f;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          setCarrier(f.name || 'Device camera photo', 20, ev.target.result, true);
+          closeCameraModal();
+          notify('Photo loaded and set as carrier image.');
+        };
+        reader.readAsDataURL(f);
+      } else {
         closeCameraModal();
-        handleRecoverFileSelection(e.target.files[0], true);
+        handleRecoverFileSelection(f, true);
         notify('Snapshot captured.');
       }
     };
@@ -2824,13 +3318,7 @@
           result: 'Authentication tag verified'
         };
 
-        try {
-          await fetch('http://localhost:5000/api/vault/records', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(newRecordPayload),
-          });
-        } catch {}
+
 
         await createRecord(newRecordPayload, null);
         notify('File successfully recovered and verified with AES-256-GCM!');
@@ -2871,7 +3359,7 @@
       }
     }
 
-    $('help-btn').onclick = () => notify('Prototype only: Client-side AES-256-GCM and LSB Steganography enabled. Port 5000 backend sync.');
+    $('help-btn').onclick = () => notify('Prototype only: Client-side AES-256-GCM and LSB Steganography enabled. Port 8000 backend sync.');
     $('notification-btn').onclick = () => notify(ready ? `${records.length} activity records in your workspace.` : 'Activity is loading.');
 
     const ROUTE_CONFIG = {

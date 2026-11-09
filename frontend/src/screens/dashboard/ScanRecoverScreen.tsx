@@ -16,6 +16,7 @@ import {
   SecurityKeyCard,
 } from '../../components/vault';
 import { useVaultStore } from '../../store/useVaultStore';
+import { vaultService } from '../../services/vaultService';
 import { formatFileSize } from '../../utils/formatters';
 
 export const ScanRecoverScreen: React.FC = () => {
@@ -50,21 +51,37 @@ export const ScanRecoverScreen: React.FC = () => {
   // Results
   const [resultType, setResultType] = useState<'success' | 'tampered' | 'no_payload' | 'camera_failed' | null>(null);
   const [recoveredFile, setRecoveredFile] = useState<RecoveredFileInfo | null>(null);
+  const [recoveredAssetId, setRecoveredAssetId] = useState<string | null>(null);
 
-  // File Selection
+  const handleSelectCarrierType = (type: 'image' | 'video') => {
+    setCarrierType(type);
+    setCarrierAutoDetected(false);
+    if (carrierFile) {
+      const isVid = (carrierFile.mimeType || '').startsWith('video') || /\.(mp4|webm|mov|mkv|avi)$/i.test(carrierFile.name);
+      if (type === 'image' && isVid) {
+        setCarrierFile(null);
+        showToast('Switched to Image Carrier. Please select an image carrier file.');
+      } else if (type === 'video' && !isVid) {
+        setCarrierFile(null);
+        showToast('Switched to Video Carrier. Please select a video carrier file.');
+      }
+    }
+  };
+
+  // File Selection with Strict Carrier Type Enforcement
   const handleFileSelect = (file: RecoverFileInfo) => {
+    const isVid = (file.mimeType || '').startsWith('video') || /\.(mp4|webm|mov|mkv|avi)$/i.test(file.name);
+    if (carrierType === 'image' && isVid) {
+      showToast('Invalid file: Image Carrier mode only accepts image files (PNG, JPG, WEBP).');
+      return;
+    }
+    if (carrierType === 'video' && !isVid) {
+      showToast('Invalid file: Video Carrier mode only accepts video files (MP4, WebM, MOV).');
+      return;
+    }
+
     setCarrierFile(file);
     setResultType(null);
-
-    // Auto-detect carrier type
-    const isVid = (file.mimeType || '').startsWith('video') || file.name.endsWith('.mp4') || file.name.endsWith('.webm');
-    if (isVid) {
-      setCarrierType('video');
-      setCarrierAutoDetected(true);
-    } else {
-      setCarrierType('image');
-      setCarrierAutoDetected(true);
-    }
 
     // Auto-detect protection mode based on filename/record history
     const matchedRecord = records.find((r) => file.name.includes(r.file_name) || r.file_name.includes(file.name));
@@ -143,60 +160,54 @@ export const ScanRecoverScreen: React.FC = () => {
     setIsRecovering(true);
     setResultType(null);
 
-    // Step 1: Reading carrier
-    setSteps([
-      { number: 1, title: 'Reading carrier', status: 'running' },
-      { number: 2, title: 'Extracting hidden bits', status: 'idle' },
-      { number: 3, title: 'Verifying & decrypting', status: 'idle' },
-      { number: 4, title: 'Ready to download', status: 'idle' },
-    ]);
-    setProgress(25);
-    setStatusMessage('Reading carrier file data and analyzing pixel layers...');
-
-    await new Promise((r) => setTimeout(r, 600));
-
-    // If camera captured photo: trigger camera-failure state
-    if (carrierFile.isCamera) {
+    try {
+      // Step 1: Upload carrier image
       setSteps([
-        { number: 1, title: 'Reading carrier', status: 'done' },
-        { number: 2, title: 'Extracting hidden bits', status: 'error' },
+        { number: 1, title: 'Reading & uploading carrier', status: 'running' },
+        { number: 2, title: 'Extracting hidden bits', status: 'idle' },
         { number: 3, title: 'Verifying & decrypting', status: 'idle' },
         { number: 4, title: 'Ready to download', status: 'idle' },
       ]);
-      setProgress(50);
-      setIsRecovering(false);
-      setResultType('camera_failed');
-      setStatusMessage('Extraction failed: pixel data was re-sampled.');
+      setProgress(25);
+      setStatusMessage('Uploading carrier image to secure vault...');
 
-      await addRecord({
-        file_name: carrierFile.name,
-        file_size: formatFileSize(carrierFile.size),
-        carrier_image: 'Camera capture',
-        protection_date: new Date().toISOString(),
-        status: 'Camera scan failed',
-        security_key_used: protectionMode === 'advanced',
-        action_type: 'recover',
-        result: 'Camera scanning destroyed pixel data',
-      });
-      return;
-    }
+      const carrierAsset = await vaultService.uploadAsset(carrierFile, 'protected');
 
-    // Step 2: Extracting hidden bits
-    setSteps([
-      { number: 1, title: 'Reading carrier', status: 'done' },
-      { number: 2, title: 'Extracting hidden bits', status: 'running' },
-      { number: 3, title: 'Verifying & decrypting', status: 'idle' },
-      { number: 4, title: 'Ready to download', status: 'idle' },
-    ]);
-    setProgress(50);
-    setStatusMessage('Extracting LSB payload bits from carrier...');
-
-    await new Promise((r) => setTimeout(r, 600));
-
-    // Check if passphrase incorrect or file tampered
-    if (passphrase.toLowerCase() === 'wrong' || passphrase.length < 6) {
+      // Step 2 & 3: Extraction and decryption
       setSteps([
-        { number: 1, title: 'Reading carrier', status: 'done' },
+        { number: 1, title: 'Reading & uploading carrier', status: 'done' },
+        { number: 2, title: 'Extracting hidden bits', status: 'running' },
+        { number: 3, title: 'Verifying & decrypting', status: 'running' },
+        { number: 4, title: 'Ready to download', status: 'idle' },
+      ]);
+      setProgress(60);
+      setStatusMessage('Extracting hidden payload & verifying AES-256-GCM authentication tag...');
+
+      const res = await vaultService.recover(carrierAsset.id, passphrase);
+      setRecoveredAssetId(res.result_asset_id);
+
+      // Step 4: Success
+      setSteps([
+        { number: 1, title: 'Reading & uploading carrier', status: 'done' },
+        { number: 2, title: 'Extracting hidden bits', status: 'done' },
+        { number: 3, title: 'Verifying & decrypting', status: 'done' },
+        { number: 4, title: 'Ready to download', status: 'done' },
+      ]);
+      setProgress(100);
+      setIsRecovering(false);
+
+      const recovered = {
+        fileName: res.original_filename,
+        size: 'Decrypted payload',
+        hash: res.result_asset_id.substring(0, 16),
+      };
+      setRecoveredFile(recovered);
+      setResultType('success');
+      setStatusMessage('File recovered and verified successfully!');
+      showToast('File recovered successfully!');
+    } catch (err: any) {
+      setSteps([
+        { number: 1, title: 'Reading & uploading carrier', status: 'done' },
         { number: 2, title: 'Extracting hidden bits', status: 'done' },
         { number: 3, title: 'Verifying & decrypting', status: 'error' },
         { number: 4, title: 'Ready to download', status: 'idle' },
@@ -204,70 +215,23 @@ export const ScanRecoverScreen: React.FC = () => {
       setProgress(75);
       setIsRecovering(false);
       setResultType('tampered');
-      setStatusMessage('Decryption failed.');
-
-      await addRecord({
-        file_name: carrierFile.name,
-        file_size: formatFileSize(carrierFile.size),
-        carrier_image: 'Carrier',
-        protection_date: new Date().toISOString(),
-        status: 'Decryption failed',
-        security_key_used: protectionMode === 'advanced',
-        action_type: 'recover',
-        result: 'Wrong passphrase or file tampered',
-      });
-      return;
+      const errorMsg = err?.message || 'Decryption or integrity verification failed.';
+      setStatusMessage(errorMsg);
+      showToast(errorMsg);
     }
-
-    // Step 3: Verifying and decrypting
-    setSteps([
-      { number: 1, title: 'Reading carrier', status: 'done' },
-      { number: 2, title: 'Extracting hidden bits', status: 'done' },
-      { number: 3, title: 'Verifying & decrypting', status: 'running' },
-      { number: 4, title: 'Ready to download', status: 'idle' },
-    ]);
-    setProgress(75);
-    setStatusMessage('Deriving PBKDF2 HMAC-SHA256 key & verifying AES-256-GCM auth tag...');
-
-    await new Promise((r) => setTimeout(r, 600));
-
-    // Step 4: Ready to download (Success)
-    setSteps([
-      { number: 1, title: 'Reading carrier', status: 'done' },
-      { number: 2, title: 'Extracting hidden bits', status: 'done' },
-      { number: 3, title: 'Verifying & decrypting', status: 'done' },
-      { number: 4, title: 'Ready to download', status: 'done' },
-    ]);
-    setProgress(100);
-    setIsRecovering(false);
-
-    const outName = carrierFile.name.replace(/(_protected_vault|\.png|\.jpg|\.mp4|\.webm)$/i, '') + '_recovered.pdf';
-    const recovered = {
-      fileName: outName,
-      size: formatFileSize(carrierFile.size * 0.7),
-      hash: '3e4f9b8c12a0d7f5e82b4510c3d9a1f7e6b8c2d4a0e9f1c3b5a7d9e1f3b5c7a9',
-    };
-    setRecoveredFile(recovered);
-    setResultType('success');
-    setStatusMessage('File recovered successfully!');
-
-    // Add successful attempt to activity
-    await addRecord({
-      file_name: recovered.fileName,
-      file_size: recovered.size,
-      carrier_image: carrierFile.name,
-      protection_date: new Date().toISOString(),
-      status: 'File recovered',
-      security_key_used: protectionMode === 'advanced',
-      action_type: 'recover',
-      result: 'Recovered successfully',
-    });
-
-    showToast('File recovered successfully!');
   };
 
-  const handleDownload = () => {
-    showToast(`Downloading ${recoveredFile?.fileName || 'recovered_file'}...`);
+  const handleDownload = async () => {
+    if (!recoveredAssetId) {
+      showToast('No recovered asset ID found.');
+      return;
+    }
+    try {
+      showToast(`Downloading ${recoveredFile?.fileName || 'recovered_file'}...`);
+      await vaultService.downloadAsset(recoveredAssetId, recoveredFile?.fileName || 'recovered_file');
+    } catch (err: any) {
+      showToast(err?.message || 'Download failed');
+    }
   };
 
   const handleRecoverAnother = () => {

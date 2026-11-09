@@ -6,8 +6,8 @@ interface AuthStoreState {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (email: string) => Promise<void>;
-  signup: (name: string, email: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<void>;
+  signup: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   restoreSession: () => Promise<void>;
 }
@@ -30,16 +30,26 @@ export const useAuthStore = create<AuthStoreState>((set) => ({
     }
   },
 
-  login: async (email: string) => {
+  login: async (email: string, password: string) => {
     set({ isLoading: true });
-    const user = await authService.login(email);
-    set({ user, isAuthenticated: true, isLoading: false });
+    try {
+      const user = await authService.login(email, password);
+      set({ user, isAuthenticated: true, isLoading: false });
+    } catch (err) {
+      set({ isLoading: false });
+      throw err;
+    }
   },
 
-  signup: async (name: string, email: string) => {
+  signup: async (name: string, email: string, password: string) => {
     set({ isLoading: true });
-    const user = await authService.signup(name, email);
-    set({ user, isAuthenticated: true, isLoading: false });
+    try {
+      const user = await authService.signup(name, email, password);
+      set({ user, isAuthenticated: true, isLoading: false });
+    } catch (err) {
+      set({ isLoading: false });
+      throw err;
+    }
   },
 
   logout: async () => {

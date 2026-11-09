@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { ActivityRecord, CarrierImage, SelectedFile } from '../types';
 import { storageService } from '../services/storageService';
+import { vaultService } from '../services/vaultService';
 import { CARRIER_IMAGES } from '../utils/constants';
 
 interface VaultStoreState {
@@ -36,8 +37,13 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
 
   loadRecords: async () => {
     set({ isLoading: true });
-    const records = await storageService.getRecords();
-    set({ records, isLoading: false });
+    try {
+      const records = await vaultService.getActivity();
+      set({ records, isLoading: false });
+    } catch {
+      const localRecords = await storageService.getRecords();
+      set({ records: localRecords, isLoading: false });
+    }
   },
 
   setSelectedFile: (file) => set({ selectedFile: file }),
@@ -70,7 +76,7 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       __backendId: 'rec_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
     };
     const updated = await storageService.saveRecord(newRecord);
-    set({ records: updated });
+    set((state) => ({ records: [newRecord, ...state.records] }));
     return true;
   },
 }));
