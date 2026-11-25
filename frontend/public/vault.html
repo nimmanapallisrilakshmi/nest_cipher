@@ -1685,6 +1685,8 @@
   (() => {
     // Automatically purge legacy cached prototype records
     try {
+      localStorage.removeItem('vault_authenticated');
+      localStorage.removeItem('vault_access_token');
       if (localStorage.getItem('nc_v3_cleaned') !== 'true') {
         localStorage.removeItem('vault_demo_records');
         localStorage.setItem('nc_v3_cleaned', 'true');
@@ -1974,8 +1976,7 @@
     }
 
     function isAuthenticated() {
-      return sessionStorage.getItem('vault_authenticated') === 'true' ||
-             localStorage.getItem('vault_authenticated') === 'true';
+      return sessionStorage.getItem('vault_authenticated') === 'true';
     }
 
     function updateAuthTabs(isSignup) {

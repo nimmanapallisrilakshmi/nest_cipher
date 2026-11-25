@@ -46,7 +46,7 @@ export default function App() {
     return (
       <iframe
         ref={iframeRef as any}
-        src={`/vault.html?_t=${cacheKey}${initialHash}`}
+        src={`/vault.html?_t=${cacheKey}${initialHash || '#/signin'}`}
         style={{
           width: '100vw',
           height: '100vh',
